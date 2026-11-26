@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LoaderCircle, LogOut, Use
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { teamLoginAddress } from '@/lib/team-login';
+import TeamWorkspaceView from './team-workspace-view';
 import { refreshTeamSession, useTeamSession } from '@/lib/team-session';
 
 export default function TeamPage() {
@@ -54,13 +55,14 @@ export default function TeamPage() {
       </Button>
       <img src="/Assets/Logo/nempo-new.webp" alt="Nempo Organizer" className="h-10 w-10 object-contain" />
     </header>
-    <section className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center px-6 py-12 sm:py-20">
+    <section className={`mx-auto flex w-full flex-1 flex-col justify-center ${member ? "max-w-[760px]" : "max-w-[440px]"} px-6 py-12 sm:py-20`}>
       <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-lg bg-secondary text-secondary-foreground"><Users size={26} /></div>
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-muted-foreground"><span className="h-2 w-2 rounded-full bg-primary" />Ruang kerja bersama</div>
       <h1 className="text-4xl font-semibold leading-tight">Nempo Team<span className="text-primary">.</span></h1>
       <p className="mb-9 mt-3 text-sm leading-6 text-muted-foreground">{member ? `Selamat datang, ${member.name || 'Nempo Team'}.` : 'Bikin bareng. Tumbuh bareng.'}</p>
       {!ready ? <LoaderCircle className="animate-spin text-muted-foreground" aria-label="Memeriksa sesi" /> : member ? <>
-        <div className="border-y border-border py-6"><p className="text-xs text-muted-foreground">ID tim</p><p className="mt-1 font-semibold">{member.username}</p><h2 className="mt-6 text-xl font-semibold">Ruang kerja tim</h2></div>
+        <div className="border-y border-border py-6"><p className="text-xs text-muted-foreground">ID tim</p><p className="mt-1 font-semibold">{member.username}</p></div>
+        <TeamWorkspaceView />
         <Button variant="outline" disabled={busy} onClick={signOut} className="mt-6 h-12"><LogOut />Keluar</Button>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
       </> : <form onSubmit={submit} className="space-y-5">

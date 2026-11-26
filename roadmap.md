@@ -225,3 +225,4 @@
 - [x] GGS: menu bawah HP jadi 4 — Home, Services, Booking + Diskon (halaman /diskon berisi semua diskon aktif); diperiksa di HP, tablet, komputer
 
 - [x] GGS: tampilkan video si teteh nail art di Beranda GGS dan halaman Home Service
+- [x] Ruang kerja tim: anggota, tugas, KPI, dokumen, diskusi, acara, penggajian, data diri, sertifikat
