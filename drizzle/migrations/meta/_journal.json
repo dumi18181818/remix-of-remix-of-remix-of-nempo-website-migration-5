@@ -1,27 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1795720869566,
-      "tag": "0000_team_login_membership",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1795721013045,
-      "tag": "0001_team_workspace_modules",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1795721044102,
-      "tag": "0002_team_shared_personal_payroll_access",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }

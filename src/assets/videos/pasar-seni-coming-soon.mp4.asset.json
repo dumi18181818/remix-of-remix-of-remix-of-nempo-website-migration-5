@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "e754e7bf-e7db-4bbc-8460-f1eb26f06136",
-  "project_id": "18a01bce-bf6a-4b98-b8de-239fa2229671",
-  "url": "/__l5e/assets-v1/e754e7bf-e7db-4bbc-8460-f1eb26f06136/pasar-seni-coming-soon.mp4",
-  "r2_key": "a/v1/18a01bce-bf6a-4b98-b8de-239fa2229671/e754e7bf-e7db-4bbc-8460-f1eb26f06136/pasar-seni-coming-soon.mp4",
-  "original_filename": "pasar-seni-coming-soon.mp4",
-  "size": 1552656,
   "content_type": "video/mp4",
-  "created_at": "2026-11-26T18:24:53Z"
+  "created_at": "2026-11-26T18:24:53Z",
+  "original_filename": "pasar-seni-coming-soon.mp4",
+  "project_id": "77ca4a8f-2259-48b0-8753-7aa1f5740ff3",
+  "r2_key": "a/v1/77ca4a8f-2259-48b0-8753-7aa1f5740ff3/e754e7bf-e7db-4bbc-8460-f1eb26f06136/pasar-seni-coming-soon.mp4",
+  "size": 1552656,
+  "url": "/__l5e/assets-v1/e754e7bf-e7db-4bbc-8460-f1eb26f06136/pasar-seni-coming-soon.mp4",
+  "version": 1
 }
