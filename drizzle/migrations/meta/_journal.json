@@ -1,5 +1,83 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795721469953,
+      "tag": "0000_restore_admin_auto_grant_function",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795721480951,
+      "tag": "0001_restore_admin_auto_grant_trigger",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795721513150,
+      "tag": "0002_restore_team_login_account",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795721526239,
+      "tag": "0003_restore_team_profile_row",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795721538333,
+      "tag": "0004_restore_team_membership_row",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795721549360,
+      "tag": "0005_restore_musicomedy_event_row",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795721572184,
+      "tag": "0006_restore_media_archive_manifest",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795721625903,
+      "tag": "0007_fix_team_login_password_format",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795721708142,
+      "tag": "0008_restore_team_login_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795721820140,
+      "tag": "0009_fix_team_login_identity_provider_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795722004509,
+      "tag": "0010_point_team_login_at_provisioned_account",
+      "breakpoints": true
+    }
+  ]
 }

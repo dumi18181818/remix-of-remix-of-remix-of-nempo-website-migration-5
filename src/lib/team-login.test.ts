@@ -3,8 +3,8 @@ import { teamLoginAddress, hasTeamAccess } from './team-login';
 
 describe('team login', () => {
   it('uses the requested nempoteam ID without requiring an email', () => {
-    expect(teamLoginAddress('nempoteam')).toBe('nempoteam@team.nempo.local');
-    expect(teamLoginAddress(' NempoTeam ')).toBe('nempoteam@team.nempo.local');
+    expect(teamLoginAddress('nempoteam')).toBe('nempoteam@nempo.id');
+    expect(teamLoginAddress(' NempoTeam ')).toBe('nempoteam@nempo.id');
   });
   it('does not accept an email as a team ID', () => {
     expect(() => teamLoginAddress('person@example.com')).toThrow();
