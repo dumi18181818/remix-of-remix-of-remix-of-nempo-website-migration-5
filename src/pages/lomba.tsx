@@ -590,8 +590,8 @@ export default function LombaPage() {
   return (
     <Layout minimalChrome hideBottomNav>
       <SEO
-        title="Duta Pasar Seni — Coming Soon 2027"
-        description="Duta Pasar Seni — Coming Soon 2027. Pendaftaran belum dibuka."
+        title="Lomba Pasanggiri Jaipong — Coming Soon 2027"
+        description="Lomba Pasanggiri Jaipong — Coming Soon 2027. Juara 1 tiap kategori menjadi Duta Pasar Seni. Pendaftaran belum dibuka."
         path="/lomba"
         image="/media/pasar-seni-garut/dancer-putri.webp"
       />
@@ -604,8 +604,13 @@ export default function LombaPage() {
                 <Link href="/" className="psg26-badge">
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Beranda
                 </Link>
-                <h1>Duta Pasar Seni</h1>
+                <p className="psg26-label mt-6">Lomba</p>
+                <h1>Pasanggiri Jaipong</h1>
                 <p className="psg26-tagline">{LOMBA_COMING_SOON}</p>
+                <p className="psg26-tagline">
+                  <Crown className="lmb-mahkota" aria-hidden="true" />
+                  Juara 1 tiap kategori menjadi <strong>Duta Pasar Seni</strong>.
+                </p>
               </div>
               <div className="lmb-panggung" aria-hidden="true">
                 <img className="lmb-penari" src="/media/pasar-seni-garut/dancer-putri.webp" alt="" width={844} height={1041} />

@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Lomba: seluruh rincian, hadiah dan pendaftaran disembunyikan; hanya Duta Pasar Seni dengan Coming Soon 2027 tampil, diperiksa di HP dan komputer
+- [x] Lomba tetap Pasanggiri Jaipong, Coming Soon 2027; keunggulan juara 1 menjadi Duta Pasar Seni tampil, rincian hadiah dan pendaftaran tetap tersembunyi; diperiksa di HP dan komputer
 
 - [x] Tulisan yang menyatu di video dan poster sudah diganti menjadi Coming Soon 2027 untuk Pasar Seni & Pasanggiri; diputar dan diperiksa di beranda
 
