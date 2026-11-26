@@ -307,6 +307,34 @@ function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) 
   );
 }
 
+/** Selempang Juara 1: desainnya dan contohnya dipakai. Tampil di halaman terbuka maupun Coming Soon. */
+function BlokSelempang() {
+  return (
+    <section className="psg26-section lmb-section lmb-garis-atas lmb-batik-latar" aria-labelledby="selempang-duta" data-no-deer>
+      <div className="psg26-wrap">
+        <p className="psg26-label" data-reveal>Selempang Juara 1</p>
+        <h2 className="psg26-title" id="selempang-duta" data-reveal>Selempang Duta Pasar Seni</h2>
+        <div className="lmb-selempang">
+          {SELEMPANG.map((v, i) => (
+            <figure key={v.id} className={`is-${v.id}`} data-reveal style={{ ["--d" as string]: `${i * 140}ms` }}>
+              <div className="lmb-selempang-foto">
+                <img src={v.foto} alt={`Contoh selempang Duta Pasar Seni warna ${v.nama.toLowerCase()} saat dipakai`} width={800} height={1000} loading="lazy" decoding="async" />
+              </div>
+              <div className="lmb-selempang-strip">
+                <img src={v.strip} alt={`Desain selempang ${v.nama.toLowerCase()}: Duta Pasar Seni, Juara 1 Pasanggiri Jaipong se-Jawa Barat`} width={1600} height={226} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <h3>{v.nama}</h3>
+                <small>{v.untuk}</small>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const TANGGAL_LOMBA = new Date(2026, 11, 30, 0, 0, 0, 0);
 
 function BlokLomba({ lomba }: { lomba: Lomba }) {
@@ -534,28 +562,7 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
         </div>
       </section>
 
-      <section className="psg26-section lmb-section lmb-garis-atas lmb-batik-latar" aria-labelledby={`selempang-${lomba.slug}`} data-no-deer>
-        <div className="psg26-wrap">
-          <p className="psg26-label" data-reveal>Selempang Juara 1</p>
-          <h2 className="psg26-title" id={`selempang-${lomba.slug}`} data-reveal>Selempang Duta Pasar Seni</h2>
-          <div className="lmb-selempang">
-            {SELEMPANG.map((v, i) => (
-              <figure key={v.id} className={`is-${v.id}`} data-reveal style={{ ["--d" as string]: `${i * 140}ms` }}>
-                <div className="lmb-selempang-foto">
-                  <img src={v.foto} alt={`Contoh selempang Duta Pasar Seni warna ${v.nama.toLowerCase()} saat dipakai`} width={800} height={1000} loading="lazy" decoding="async" />
-                </div>
-                <div className="lmb-selempang-strip">
-                  <img src={v.strip} alt={`Desain selempang ${v.nama.toLowerCase()}: Duta Pasar Seni 2026, Juara 1 Pasanggiri Jaipong se-Jawa Barat`} width={1600} height={226} loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <h3>{v.nama}</h3>
-                  <small>{v.untuk}</small>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BlokSelempang />
 
       <section id={`daftar-${lomba.slug}`} className="psg26-section psg26-penutup lmb-section">
         <div className="psg26-wrap lmb-daftar">
@@ -586,6 +593,36 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
   );
 }
 
+/** Halaman lomba saat dikunci: hero Coming Soon, lalu foto selempang dan contohnya dipakai. */
+function BlokDutaComingSoon() {
+  const ref = useReveal();
+  return (
+    <div ref={ref}>
+      <section className="lmb-hero lmb-coming-soon" data-no-deer>
+        <img className="lmb-hero-bg" src="/media/pasar-seni-garut/venue-panggung.jpg" alt="" aria-hidden="true" width={1024} height={1280} />
+        <div className="psg26-wrap lmb-hero-inner">
+          <div className="lmb-hero-teks">
+            <Link href="/" className="psg26-badge">
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Beranda
+            </Link>
+            <p className="psg26-label mt-6">Lomba</p>
+            <h1>Pasanggiri Jaipong</h1>
+            <p className="psg26-tagline">{LOMBA_COMING_SOON}</p>
+            <p className="psg26-tagline">
+              <Crown className="lmb-mahkota" aria-hidden="true" />
+              Juara 1 tiap kategori menjadi <strong>Duta Pasar Seni</strong>.
+            </p>
+          </div>
+          <div className="lmb-panggung" aria-hidden="true">
+            <img className="lmb-penari" src="/media/pasar-seni-garut/dancer-putri.webp" alt="" width={844} height={1041} />
+          </div>
+        </div>
+      </section>
+      <BlokSelempang />
+    </div>
+  );
+}
+
 export default function LombaPage() {
   return (
     <Layout minimalChrome hideBottomNav>
@@ -596,28 +633,7 @@ export default function LombaPage() {
         image="/media/pasar-seni-garut/dancer-putri.webp"
       />
       <main className="psg26-page lmb-page min-h-screen overflow-x-clip">
-        {LOMBA_DIBUKA ? lombaList.map((l) => <BlokLomba key={l.slug} lomba={l} />) : (
-          <section className="lmb-hero lmb-coming-soon" data-no-deer>
-            <img className="lmb-hero-bg" src="/media/pasar-seni-garut/venue-panggung.jpg" alt="" aria-hidden="true" width={1024} height={1280} />
-            <div className="psg26-wrap lmb-hero-inner">
-              <div className="lmb-hero-teks">
-                <Link href="/" className="psg26-badge">
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Beranda
-                </Link>
-                <p className="psg26-label mt-6">Lomba</p>
-                <h1>Pasanggiri Jaipong</h1>
-                <p className="psg26-tagline">{LOMBA_COMING_SOON}</p>
-                <p className="psg26-tagline">
-                  <Crown className="lmb-mahkota" aria-hidden="true" />
-                  Juara 1 tiap kategori menjadi <strong>Duta Pasar Seni</strong>.
-                </p>
-              </div>
-              <div className="lmb-panggung" aria-hidden="true">
-                <img className="lmb-penari" src="/media/pasar-seni-garut/dancer-putri.webp" alt="" width={844} height={1041} />
-              </div>
-            </div>
-          </section>
-        )}
+        {LOMBA_DIBUKA ? lombaList.map((l) => <BlokLomba key={l.slug} lomba={l} />) : <BlokDutaComingSoon />}
       </main>
       {LOMBA_DIBUKA && <LombaSoundtrack />}
     </Layout>
