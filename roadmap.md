@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Header: badge "Kala Muda Community" diganti tombol "Login Nempo Team" yang membuka ruang kerja admin (/admin); diperiksa di HP dan komputer
+
 - [x] Beranda: kartu "Coming Soon Pasanggiri" di paling bawah (di atas footer) dihapus beserta kode, aturan, dan tesnya; diperiksa di HP
 
 - [x] Lomba (Coming Soon 2027): foto selempang dan contohnya dipakai munculkan di bawah hero; diperiksa di HP, hadiah & kategori tetap tersembunyi

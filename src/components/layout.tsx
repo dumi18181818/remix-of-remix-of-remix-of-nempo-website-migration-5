@@ -499,11 +499,11 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
 
             {/* Right actions */}
             <div className="flex items-center gap-2 ml-auto">
-              {/* Kala Muda Community badge */}
+              {/* Nempo Team login */}
               <Link
-                href="/komunitas"
-                aria-label="Kala Muda Community"
-                title="Kala Muda Community"
+                href="/admin"
+                aria-label="Login Nempo Team"
+                title="Login Nempo Team"
                 className={`inline-flex items-center gap-1.5 rounded-full transition-colors hover:bg-white/25 ${
                   isAppFrame ? "h-7 px-2 sm:px-2.5" : "h-8 px-2.5 sm:px-3"
                 }`}
@@ -518,9 +518,9 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
                   whiteSpace: "nowrap",
                 }}
               >
-                <Users className={isAppFrame ? "h-3 w-3" : "h-3.5 w-3.5"} />
-                <span className="hidden min-[380px]:inline sm:hidden">Kala Muda</span>
-                <span className="hidden sm:inline">Kala Muda Community</span>
+                <LockKeyhole className={isAppFrame ? "h-3 w-3" : "h-3.5 w-3.5"} />
+                <span className="hidden min-[380px]:inline sm:hidden">Login</span>
+                <span className="hidden sm:inline">Login Nempo Team</span>
               </Link>
               <div className="relative">
                 <button
