@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Tulisan yang menyatu di video dan poster sudah diganti menjadi Coming Soon 2027 untuk Pasar Seni & Pasanggiri; diputar dan diperiksa di beranda
+
 - [x] Beranda: banner Pasar Seni & Pasanggiri ditulis "Coming Soon 2027"; diperiksa di HP dan komputer
 - [ ] Halaman detail Pasar Seni (tanggal hitung mundur & pesan WhatsApp) dan deck proposal Pasanggiri masih memakai 2026 — menunggu konfirmasi apakah ikut dipindah ke 2027
 - [x] Menu lomba dikunci dulu: halaman lomba menampilkan "Coming Soon 2027", formulir & gelombang disembunyikan, server menolak pendaftaran
