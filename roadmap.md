@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Lomba: seluruh rincian, hadiah dan pendaftaran disembunyikan; hanya Duta Pasar Seni dengan Coming Soon 2027 tampil, diperiksa di HP dan komputer
+
 - [x] Tulisan yang menyatu di video dan poster sudah diganti menjadi Coming Soon 2027 untuk Pasar Seni & Pasanggiri; diputar dan diperiksa di beranda
 
 - [x] Beranda: banner Pasar Seni & Pasanggiri ditulis "Coming Soon 2027"; diperiksa di HP dan komputer

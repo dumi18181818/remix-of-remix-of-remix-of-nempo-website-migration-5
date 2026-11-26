@@ -4,16 +4,16 @@ import { NempoShell } from "@/components/nempo-shell";
 export const Route = createFileRoute("/lomba")({
   head: () => ({
     meta: [
-      { title: "Lomba — Pasanggiri Jaipong se-Jawa Barat & Duta Pasar Seni | Nempo" },
+      { title: "Duta Pasar Seni — Coming Soon 2027 | Nempo" },
       {
         name: "description",
         content:
-          "Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni — Coming Soon 2027. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran belum dibuka; jadwal diumumkan segera.",
+          "Duta Pasar Seni — Coming Soon 2027. Pendaftaran belum dibuka.",
       },
-      { property: "og:title", content: "Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni" },
+      { property: "og:title", content: "Duta Pasar Seni — Coming Soon 2027 | Nempo" },
       {
         property: "og:description",
-        content: "Coming Soon 2027. Juara 1 tiap kategori jadi Duta Pasar Seni. Pendaftaran belum dibuka; jadwal dan biaya diumumkan segera.",
+        content: "Duta Pasar Seni — Coming Soon 2027. Pendaftaran belum dibuka.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

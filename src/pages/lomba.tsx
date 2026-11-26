@@ -590,15 +590,31 @@ export default function LombaPage() {
   return (
     <Layout minimalChrome hideBottomNav>
       <SEO
-        title="Lomba — Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni"
-        description="Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni — Coming Soon 2027. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran belum dibuka; jadwal dan biaya diumumkan segera."
+        title="Duta Pasar Seni — Coming Soon 2027"
+        description="Duta Pasar Seni — Coming Soon 2027. Pendaftaran belum dibuka."
         path="/lomba"
         image="/media/pasar-seni-garut/dancer-putri.webp"
       />
       <main className="psg26-page lmb-page min-h-screen overflow-x-clip">
-        {lombaList.map((l) => <BlokLomba key={l.slug} lomba={l} />)}
+        {LOMBA_DIBUKA ? lombaList.map((l) => <BlokLomba key={l.slug} lomba={l} />) : (
+          <section className="lmb-hero lmb-coming-soon" data-no-deer>
+            <img className="lmb-hero-bg" src="/media/pasar-seni-garut/venue-panggung.jpg" alt="" aria-hidden="true" width={1024} height={1280} />
+            <div className="psg26-wrap lmb-hero-inner">
+              <div className="lmb-hero-teks">
+                <Link href="/" className="psg26-badge">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Beranda
+                </Link>
+                <h1>Duta Pasar Seni</h1>
+                <p className="psg26-tagline">{LOMBA_COMING_SOON}</p>
+              </div>
+              <div className="lmb-panggung" aria-hidden="true">
+                <img className="lmb-penari" src="/media/pasar-seni-garut/dancer-putri.webp" alt="" width={844} height={1041} />
+              </div>
+            </div>
+          </section>
+        )}
       </main>
-      <LombaSoundtrack />
+      {LOMBA_DIBUKA && <LombaSoundtrack />}
     </Layout>
   );
 }

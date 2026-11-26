@@ -8,6 +8,15 @@
   --lmb-isian: rgba(36, 20, 8, 0.72);
 }
 
+.lmb-coming-soon { min-height: 100svh; }
+.lmb-coming-soon .lmb-hero-inner { min-height: 100svh; }
+.lmb-coming-soon h1 { font-size: 56px; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .lmb-coming-soon h1 { font-size: 38px; }
+  .lmb-coming-soon .lmb-hero-inner { align-content: space-between; }
+  .lmb-coming-soon .lmb-hero-teks { padding-bottom: 24px; }
+}
+
 /* ── Hero ── */
 .lmb-hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--psg26-line); min-height: min(100svh, 880px); display: flex; align-items: flex-end; }
 .lmb-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; animation: lmbZoom 22s ease-in-out infinite alternate; }
