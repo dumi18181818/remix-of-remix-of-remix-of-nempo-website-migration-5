@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Beranda: kartu "Coming Soon Pasanggiri" di paling bawah (di atas footer) dihapus beserta kode, aturan, dan tesnya; diperiksa di HP
+
 - [x] Lomba (Coming Soon 2027): foto selempang dan contohnya dipakai munculkan di bawah hero; diperiksa di HP, hadiah & kategori tetap tersembunyi
 
 - [x] Lomba tetap Pasanggiri Jaipong, Coming Soon 2027; keunggulan juara 1 menjadi Duta Pasar Seni tampil, rincian hadiah dan pendaftaran tetap tersembunyi; diperiksa di HP dan komputer

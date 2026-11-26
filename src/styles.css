@@ -2277,20 +2277,6 @@ html, body, #root {
   border: 1px solid var(--iab-border);
   animation: install-app-banner-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* Home-page "daftar lomba" card (the slot the old app-install strip held). */
-.lomba-home-cta {
-  --iab-surface: #ffffff;
-  --iab-border: #e5edf4;
-  --iab-title: #15304a;
-  --iab-muted: #5b6f84;
-  --iab-accent: #0194f3;
-  --iab-accent-fg: #ffffff;
-  background: linear-gradient(160deg, #ffffff 0%, #eef6ff 100%);
-  border: 1px solid var(--iab-border);
-  border-radius: 1.75rem;
-  padding: 1.25rem;
-  box-shadow: 0 12px 32px rgba(21, 48, 74, 0.08);
-}
 .install-app-banner-title { color: var(--iab-title); }
 .install-app-banner-muted { color: var(--iab-muted); }
 .install-app-banner-icon { border: 1px solid var(--iab-border); background: var(--iab-surface); }

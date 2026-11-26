@@ -15,7 +15,6 @@ import { MomenDigitalShowcase } from "@/components/momen-digital-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
-import { LombaHomeCta } from "@/components/lomba-home-cta";
 import { NempoOrganizerVideo } from "@/components/nempo-organizer-video";
 import comingSoonVideo from "@/assets/videos/pasar-seni-coming-soon.mp4";
 import comingSoonPoster from "@/assets/videos/pasar-seni-coming-soon-poster.jpg";
@@ -926,7 +925,6 @@ export default function Home() {
         .home-section-partnership { order: 90; }
         .home-section-organizer { order: 110; }
         .home-section-partners { order: 120; }
-        .home-section-lomba { order: 130; }
       `}</style>
       <div className="home-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 md:pb-10 overflow-x-hidden">
 
@@ -1607,9 +1605,6 @@ export default function Home() {
             </div>
           );
         })()}
-
-        {/* ── Ajakan daftar lomba (permanent, above the footer) ── */}
-        <LombaHomeCta className="home-section-lomba mx-auto w-full max-w-xl" />
 
       </div>
 
