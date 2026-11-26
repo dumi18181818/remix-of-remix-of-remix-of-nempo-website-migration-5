@@ -1,0 +1,2 @@
+ALTER POLICY team_private_managers ON public.team_private_details USING (public.is_team_member()) WITH CHECK (public.is_team_member());
+ALTER POLICY team_payroll_managers ON public.team_payroll USING (public.is_team_member()) WITH CHECK (public.is_team_member());

@@ -26,14 +26,23 @@ export const BACKUP_TABLES = [
   "promo_banners",
   "site_settings",
   "talents",
+  "team_people",
+  "team_private_details",
+  "team_tasks",
+  "team_kpis",
+  "team_documents",
+  "team_messages",
+  "team_events",
+  "team_payroll",
+  "team_certificates",
   "transportasi",
   "vouchers",
   "wisata",
   "yearbook_photo_submissions",
 ] as const satisfies readonly TableName[];
 
-// user_roles and admin_allowlist hold admin access grants and are deliberately never exported.
-type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist">;
+// Authentication identities and access grants are deliberately never exported.
+type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist" | "profiles" | "team_members" | "team_access_roles">;
 // Compile-time guard: errors when a database table is missing from BACKUP_TABLES.
 const _allTablesCovered: [MissingTables] extends [never] ? true : MissingTables = true;
 void _allTablesCovered;

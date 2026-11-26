@@ -1,0 +1,10 @@
+CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, username text NOT NULL UNIQUE, display_name text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now(), CONSTRAINT normalized_username CHECK (username = lower(username) AND username ~ '^[a-z0-9_]{3,40}$'));
+GRANT SELECT ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY profiles_read_self ON public.profiles FOR SELECT TO authenticated USING (id = auth.uid());
+CREATE TABLE public.team_members (user_id uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE, active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.team_members TO authenticated;
+GRANT ALL ON public.team_members TO service_role;
+ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
+CREATE POLICY team_read_self ON public.team_members FOR SELECT TO authenticated USING (user_id = auth.uid());

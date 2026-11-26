@@ -919,6 +919,27 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
       promo_banners: {
         Row: {
           active: boolean | null
@@ -1023,6 +1044,379 @@ export type Database = {
           wa?: string | null
         }
         Relationships: []
+      }
+      team_access_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        Insert: {
+          role: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_access_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_certificates: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          issued_on: string
+          issuer: string
+          person_id: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          issued_on?: string
+          issuer?: string
+          person_id: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          issued_on?: string
+          issuer?: string
+          person_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_certificates_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_documents: {
+        Row: {
+          category: string
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          title: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      team_events: {
+        Row: {
+          created_at: string
+          ends_at: string | null
+          id: string
+          location: string
+          notes: string
+          person_id: string | null
+          starts_at: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          location?: string
+          notes?: string
+          person_id?: string | null
+          starts_at: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          location?: string
+          notes?: string
+          person_id?: string | null
+          starts_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_events_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_kpis: {
+        Row: {
+          actual: number
+          created_at: string
+          id: string
+          period: string
+          person_id: string | null
+          target: number
+          title: string
+          unit: string
+        }
+        Insert: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period?: string
+          person_id?: string | null
+          target: number
+          title: string
+          unit?: string
+        }
+        Update: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period?: string
+          person_id?: string | null
+          target?: number
+          title?: string
+          unit?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_kpis_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          active: boolean
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      team_payroll: {
+        Row: {
+          allowance: number
+          base_amount: number
+          created_at: string
+          deduction: number
+          id: string
+          notes: string
+          paid_on: string | null
+          period: string
+          person_id: string
+          status: string
+        }
+        Insert: {
+          allowance?: number
+          base_amount?: number
+          created_at?: string
+          deduction?: number
+          id?: string
+          notes?: string
+          paid_on?: string | null
+          period: string
+          person_id: string
+          status?: string
+        }
+        Update: {
+          allowance?: number
+          base_amount?: number
+          created_at?: string
+          deduction?: number
+          id?: string
+          notes?: string
+          paid_on?: string | null
+          period?: string
+          person_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_payroll_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_people: {
+        Row: {
+          created_at: string
+          id: string
+          joined_on: string
+          name: string
+          position: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          joined_on?: string
+          name: string
+          position?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          joined_on?: string
+          name?: string
+          position?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      team_private_details: {
+        Row: {
+          address: string
+          birth_date: string | null
+          created_at: string
+          email: string
+          id: string
+          notes: string
+          phone: string
+        }
+        Insert: {
+          address?: string
+          birth_date?: string | null
+          created_at?: string
+          email?: string
+          id: string
+          notes?: string
+          phone?: string
+        }
+        Update: {
+          address?: string
+          birth_date?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          notes?: string
+          phone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_private_details_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_tasks: {
+        Row: {
+          created_at: string
+          description: string
+          due_on: string | null
+          id: string
+          person_id: string | null
+          priority: string
+          status: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_tasks_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       transportasi: {
         Row: {
@@ -1265,6 +1659,8 @@ export type Database = {
         Returns: boolean
       }
       hidden_portfolio_event_keys: { Args: never; Returns: string[] }
+      is_team_manager: { Args: never; Returns: boolean }
+      is_team_member: { Args: never; Returns: boolean }
     }
     Enums: {
       app_role: "admin"

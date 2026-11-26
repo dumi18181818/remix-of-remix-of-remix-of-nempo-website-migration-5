@@ -9,11 +9,17 @@ import { mainNavItems } from "@/data/main-nav-items";
 import { bottomNavItems } from "@/data/bottom-nav-items";
 import { InstallAppBanner } from "@/components/install-app-banner";
 import { GREET_MSG, botReply, type ChatMsg } from "@/data/buddy-chat";
+import { useTeamSession } from "@/lib/team-session";
 
 import { BookOpenText } from "lucide-react";
 
 const megaMendungLineMotif = `${import.meta.env.BASE_URL}images/mega-mendung-line-motif.png`;
 const APP_FRAME_SESSION_KEY = "nempo_app_frame";
+
+function TeamLoginLabel() {
+  const { member } = useTeamSession();
+  return <><span className="hidden min-[380px]:inline sm:hidden">{member ? 'Tim' : 'Login'}</span><span className="hidden sm:inline">{member ? 'Ruang Nempo Team' : 'Login Nempo Team'}</span></>;
+}
 
 function getAppFrameMode() {
   if (typeof window === "undefined") return false;
@@ -501,7 +507,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
             <div className="flex items-center gap-2 ml-auto">
               {/* Nempo Team login */}
               <Link
-                href="/admin"
+                href="/team"
                 aria-label="Login Nempo Team"
                 title="Login Nempo Team"
                 className={`inline-flex items-center gap-1.5 rounded-full transition-colors hover:bg-white/25 ${
@@ -519,8 +525,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
                 }}
               >
                 <LockKeyhole className={isAppFrame ? "h-3 w-3" : "h-3.5 w-3.5"} />
-                <span className="hidden min-[380px]:inline sm:hidden">Login</span>
-                <span className="hidden sm:inline">Login Nempo Team</span>
+                <TeamLoginLabel />
               </Link>
               <div className="relative">
                 <button

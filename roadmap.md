@@ -1,5 +1,11 @@
 # Roadmap
 
+- [ ] Ruang tim: nama/anggota, tanggal bergabung, tugas, KPI, dokumen, diskusi, acara, penggajian, sertifikat; tersimpan dan diuji langsung
+- [x] Pemilik memilih semua pemakai akun tim boleh melihat penggajian dan data diri; tetap tanpa akses admin situs
+
+- [ ] Login Nempo Team: pisahkan dari admin, tombol kembali ke Beranda dan tampilan login diperbagus
+- [ ] Akun tetap nempoteam: login cukup ID tanpa email, autentikasi aman dan kata sandi tidak disimpan di kode
+
 - [x] Header: badge "Kala Muda Community" diganti tombol "Login Nempo Team" yang membuka ruang kerja admin (/admin); diperiksa di HP dan komputer
 
 - [x] Beranda: kartu "Coming Soon Pasanggiri" di paling bawah (di atas footer) dihapus beserta kode, aturan, dan tesnya; diperiksa di HP
