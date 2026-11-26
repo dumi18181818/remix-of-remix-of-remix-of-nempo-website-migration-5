@@ -8,12 +8,12 @@ export const Route = createFileRoute("/lomba")({
       {
         name: "description",
         content:
-          "Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni, Rabu 30 Desember 2026. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran Rp150.000, maksimal 25 peserta tiap kategori.",
+          "Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni — Coming Soon 2027. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran belum dibuka; jadwal diumumkan segera.",
       },
       { property: "og:title", content: "Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni" },
       {
         property: "og:description",
-        content: "Lomba 30 Desember 2026, acara puncak 31 Desember. Juara 1 tiap kategori jadi Duta Pasar Seni. Daftar Rp150.000, kuota 25 peserta per kategori.",
+        content: "Coming Soon 2027. Juara 1 tiap kategori jadi Duta Pasar Seni. Pendaftaran belum dibuka; jadwal dan biaya diumumkan segera.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

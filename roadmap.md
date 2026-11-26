@@ -1,5 +1,11 @@
 # Roadmap
 
+- [x] Beranda: banner Pasar Seni & Pasanggiri ditulis "Coming Soon 2027"; diperiksa di HP dan komputer
+- [ ] Halaman detail Pasar Seni (tanggal hitung mundur & pesan WhatsApp) dan deck proposal Pasanggiri masih memakai 2026 — menunggu konfirmasi apakah ikut dipindah ke 2027
+- [x] Menu lomba dikunci dulu: halaman lomba menampilkan "Coming Soon 2027", formulir & gelombang disembunyikan, server menolak pendaftaran
+- [x] Home: teks video "Segera hadir" (coming soon) dan kartu coming soon diganti ke 2027
+- [x] Pop-up Pasanggiri diganti jadi pop-up daftar komunitas: "Gabung Kala Muda Community" → /recruitment; diperiksa di HP
+
 - [x] GGS Pricelist: foto AI wajah Indonesia sesuai tiap layanan pria & wanita, judul "Pricelist", bangun ulang situs GGS
 - [ ] Semua halaman rapi dan responsif di HP, tablet, dan komputer: jarak rapi, tidak ada yang menimpa
 

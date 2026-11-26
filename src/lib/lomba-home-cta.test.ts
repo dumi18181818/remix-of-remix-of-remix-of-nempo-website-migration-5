@@ -4,11 +4,12 @@ import { LOMBA_HOME_SLUG, lombaCtaBaris, lombaCtaSubjudul } from "./lomba-home-c
 
 const lomba = cariLomba(LOMBA_HOME_SLUG)!;
 
-// Pemilik: lomba 30 Desember 2026, kuota 25 tiap kategori, biaya 150k.
+// Pemilik: kuota 25 tiap kategori, biaya 150k. Menu lomba dikunci dulu → baris
+// pertama memakai label coming soon, bukan tanggal lama.
 describe("kartu lomba di Beranda", () => {
-  it("menampilkan tanggal, kuota, dan biaya sesuai data lomba", () => {
+  it("menampilkan label coming soon, kuota, dan biaya sesuai data lomba", () => {
     expect(lombaCtaBaris(lomba)).toEqual([
-      "Rabu, 30 Desember 2026",
+      "Coming Soon 2027",
       "Kuota 25 peserta tiap kategori · 4 kategori",
       "Rp150.000 / peserta",
     ]);

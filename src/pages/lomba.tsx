@@ -9,8 +9,8 @@ import { SEO } from "@/components/seo";
 import { Link } from "@/lib/wouter";
 import { sisaWaktu } from "@/data/pasar-seni-garut-2026";
 import {
-  ALAMAT_MAX, ASAL_MAX, BELUM_DIUMUMKAN, NAMA_MAX, USIA_MAX, USIA_MIN, biayaGelombang, labelTanggal, lombaList,
-  rentangGelombang, rupiah, statusPendaftaran, tanggalWib, validasiFoto, validasiMusik, validasiPendaftar, type Lomba,
+  ALAMAT_MAX, ASAL_MAX, BELUM_DIUMUMKAN, LOMBA_COMING_SOON, LOMBA_DIBUKA, NAMA_MAX, USIA_MAX, USIA_MIN, biayaGelombang, labelTanggal, lombaList,
+  rentangGelombang, rupiah, statusPendaftaran, tanggalTampil, tanggalWib, validasiFoto, validasiMusik, validasiPendaftar, type Lomba,
   type StatusPendaftaran,
 } from "@/data/lomba";
 import { daftarLomba } from "@/lib/lomba.functions";
@@ -200,6 +200,18 @@ function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) 
     );
   }
 
+  if (buka.status === "kunci") {
+    return (
+      <div className="lmb-form lmb-sukses" role="status">
+        <CalendarDays className="lmb-sukses-ikon" aria-hidden="true" />
+        <h3>{LOMBA_COMING_SOON}</h3>
+        <p>
+          Pendaftaran belum dibuka. Jadwal, gelombang, dan formulir diumumkan lewat Instagram <b>@nempo.id</b>.
+        </p>
+      </div>
+    );
+  }
+
   if (buka.status !== "buka") {
     return (
       <div className="lmb-form lmb-sukses" role="status">
@@ -305,17 +317,17 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
   const terakhir = lomba.gelombang[lomba.gelombang.length - 1];
   const diskonTerbesar = Math.max(...lomba.gelombang.map((g) => g.diskonPersen));
   const info = [
-    { ikon: CalendarDays, label: "Hari lomba", nilai: lomba.tanggal ?? BELUM_DIUMUMKAN },
-    { ikon: Drama, label: "Acara puncak", nilai: lomba.acaraPuncak ?? BELUM_DIUMUMKAN },
+    { ikon: CalendarDays, label: "Hari lomba", nilai: tanggalTampil(lomba.tanggal) },
+    { ikon: Drama, label: "Acara puncak", nilai: tanggalTampil(lomba.acaraPuncak) },
     { ikon: MapPin, label: "Lokasi", nilai: lomba.lokasi ?? BELUM_DIUMUMKAN },
-    { ikon: Ticket, label: "Biaya pendaftaran", nilai: `${rupiah(lomba.biayaPendaftaran)} / peserta`, catatan: diskonTerbesar ? `Diskon hingga ${diskonTerbesar}% di gelombang awal` : undefined },
+    { ikon: Ticket, label: "Biaya pendaftaran", nilai: `${rupiah(lomba.biayaPendaftaran)} / peserta`, catatan: LOMBA_DIBUKA && diskonTerbesar ? `Diskon hingga ${diskonTerbesar}% di gelombang awal` : undefined },
   ];
   const alur = [
-    { waktu: pertama && terakhir ? `${labelTanggal(pertama.mulai, true).replace(/ \d{4}$/, "")} – ${labelTanggal(terakhir.selesai, true)}` : "Segera", judul: `Pendaftaran ${lomba.gelombang.length} gelombang`, isi: `Daftar online, kuota ${lomba.kuotaPerKategori} peserta tiap kategori.` },
-    { waktu: lomba.tanggal ?? BELUM_DIUMUMKAN, judul: "Pasanggiri Jaipong", isi: "Peserta tampil per kategori di depan dewan juri." },
-    { waktu: lomba.acaraPuncak ?? BELUM_DIUMUMKAN, judul: "Acara puncak Pasar Seni", isi: "Juara 1 tiap kategori dinobatkan sebagai Duta Pasar Seni dan berkesempatan tampil." },
+    { waktu: LOMBA_DIBUKA ? (pertama && terakhir ? `${labelTanggal(pertama.mulai, true).replace(/ \d{4}$/, "")} – ${labelTanggal(terakhir.selesai, true)}` : "Segera") : LOMBA_COMING_SOON, judul: `Pendaftaran ${lomba.gelombang.length} gelombang`, isi: `Daftar online, kuota ${lomba.kuotaPerKategori} peserta tiap kategori.` },
+    { waktu: tanggalTampil(lomba.tanggal), judul: "Pasanggiri Jaipong", isi: "Peserta tampil per kategori di depan dewan juri." },
+    { waktu: tanggalTampil(lomba.acaraPuncak), judul: "Acara puncak Pasar Seni", isi: "Juara 1 tiap kategori dinobatkan sebagai Duta Pasar Seni dan berkesempatan tampil." },
   ];
-  const pita = [lomba.judul, lomba.subjudul.replace(/^&\s*/, ""), lomba.tanggal, `Kuota ${lomba.kuotaPerKategori} / kategori`].filter(Boolean) as string[];
+  const pita = [lomba.judul, lomba.subjudul.replace(/^&\s*/, ""), tanggalTampil(lomba.tanggal), `Kuota ${lomba.kuotaPerKategori} / kategori`].filter(Boolean) as string[];
 
   return (
     <div ref={ref}>
@@ -331,6 +343,14 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Lomba
             </Link>
+            {!LOMBA_DIBUKA && (
+              <div className="lmb-masuk" style={{ ["--d" as string]: "60ms", marginTop: 12 }}>
+                <span className="psg26-badge">
+                  <i aria-hidden="true" />
+                  {LOMBA_COMING_SOON}
+                </span>
+              </div>
+            )}
             <h1>
               <span className="lmb-masuk" style={{ ["--d" as string]: "120ms" }}>{lomba.judul}</span>
               <em className="lmb-masuk" style={{ ["--d" as string]: "260ms" }}>{lomba.subjudul}</em>
@@ -339,16 +359,20 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
               <Crown className="lmb-mahkota" aria-hidden="true" />
               {lomba.ringkas}
             </p>
-            <div className="lmb-masuk" style={{ ["--d" as string]: "500ms" }}>
-              <HitungMundur target={TANGGAL_LOMBA} />
-            </div>
+            {LOMBA_DIBUKA && (
+              <div className="lmb-masuk" style={{ ["--d" as string]: "500ms" }}>
+                <HitungMundur target={TANGGAL_LOMBA} />
+              </div>
+            )}
             <div className="psg26-cta lmb-masuk" style={{ ["--d" as string]: "620ms" }}>
               <a href={`#daftar-${lomba.slug}`} className="psg26-btn psg26-btn-emas lmb-cta-utama">
-                {buka.status === "buka"
-                  ? `Daftar sekarang · ${rupiah(buka.biaya)}`
-                  : buka.status === "belum"
-                    ? `Daftar mulai ${labelTanggal(buka.berikutnya.mulai, true).replace(/ \d{4}$/, "")}`
-                    : "Pendaftaran ditutup"}
+                {buka.status === "kunci"
+                  ? LOMBA_COMING_SOON
+                  : buka.status === "buka"
+                    ? `Daftar sekarang · ${rupiah(buka.biaya)}`
+                    : buka.status === "belum"
+                      ? `Daftar mulai ${labelTanggal(buka.berikutnya.mulai, true).replace(/ \d{4}$/, "")}`
+                      : "Pendaftaran ditutup"}
               </a>
               <a href={`#hadiah-${lomba.slug}`} className="psg26-btn psg26-btn-garis">
                 <Trophy className="h-4 w-4" aria-hidden="true" /> Lihat hadiah
@@ -388,7 +412,7 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
         </div>
       </section>
 
-      <section className="psg26-section lmb-section lmb-garis-atas" id={`gelombang-${lomba.slug}`}>
+      {LOMBA_DIBUKA && <section className="psg26-section lmb-section lmb-garis-atas" id={`gelombang-${lomba.slug}`}>
         <div className="psg26-wrap">
           <p className="psg26-label" data-reveal>Gelombang pendaftaran</p>
           <h2 className="psg26-title" data-reveal>Daftar lebih awal, lebih hemat</h2>
@@ -412,7 +436,7 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
             })}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="psg26-section lmb-section lmb-garis-atas">
         <div className="psg26-wrap">
@@ -538,12 +562,20 @@ function BlokLomba({ lomba }: { lomba: Lomba }) {
           <div data-reveal>
             <p className="psg26-label">Info pendaftaran</p>
             <h2 className="psg26-title">Cara daftar</h2>
+            {LOMBA_DIBUKA ? (
             <ol className="lmb-langkah">
               <li>Pilih kategori, isi data peserta, lalu unggah <b>musik pengiring</b> dan <b>foto terbaik</b> (disarankan memakai atribut tari).</li>
               <li>Tekan <b>Kirim pendaftaran</b> untuk mendapat kode pendaftaran.</li>
               <li>Lanjut ke WhatsApp admin Nempo dan bayar sesuai gelombang: <b>{lomba.gelombang.map((g) => rupiah(biayaGelombang(lomba, g))).join(" / ")}</b>.</li>
               <li>Peserta tercatat setelah pembayaran dikonfirmasi. Kuota {lomba.kuotaPerKategori} peserta tiap kategori; pendaftaran tertutup otomatis bila kuota penuh.</li>
             </ol>
+            ) : (
+            <ol className="lmb-langkah">
+              <li><b>{LOMBA_COMING_SOON}</b> — jadwal, gelombang, dan formulir belum dibuka.</li>
+              <li>Pantau Instagram <b>@nempo.id</b> untuk kabar pembukaan pendaftaran.</li>
+              <li>Kuota {lomba.kuotaPerKategori} peserta tiap kategori; pendaftaran tertutup otomatis bila kuota penuh.</li>
+            </ol>
+            )}
           </div>
           <div data-reveal style={{ ["--d" as string]: "120ms" }}>
             <FormDaftar lomba={lomba} buka={buka} />
@@ -559,7 +591,7 @@ export default function LombaPage() {
     <Layout minimalChrome hideBottomNav>
       <SEO
         title="Lomba — Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni"
-        description="Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni, 30 Desember 2026. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran Rp150.000, maksimal 25 peserta tiap kategori."
+        description="Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni — Coming Soon 2027. Kategori TK, SD 1–3, SD 4–6, SMP–SMA. Pendaftaran belum dibuka; jadwal dan biaya diumumkan segera."
         path="/lomba"
         image="/media/pasar-seni-garut/dancer-putri.webp"
       />

@@ -25,6 +25,8 @@ import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carouse
 import { NempoCreatorTeamCard } from "@/components/nempo-creator-team-card";
 import kalaMudaHeroImage from "@/assets/94d218d05080a6554bc7214283cb8a88_1789408730013.jpg";
 import digitalGrowthBannerImage from "@/assets/nempo-team-banner.jpg";
+import posterCarouselLomba from "@/assets/lomba/poster-carousel-lomba.webp";
+import posterCarouselPasarSeni from "@/assets/lomba/poster-carousel-pasar-seni.webp";
 
 type HeroBanner = {
   id: number;
@@ -111,6 +113,34 @@ const kalaMudaSlide: KalaMudaHero = {
   label: "KOMUNITAS ANAK MUDA GARUT",
   link: "/komunitas",
   image: kalaMudaHeroImage,
+};
+
+const PASAR_SENI_HERO_SLIDE: HeroBanner = {
+  id: 101,
+  title: "Pasar Seni Garut",
+  subtitle: "Coming Soon",
+  description: "Coming Soon 2027 · Garut, Jawa Barat",
+  category: "Coming Soon 2027",
+  btn_text: "Lihat acaranya",
+  link: "/pasar-seni-garut-2026",
+  image: posterCarouselPasarSeni,
+  accent: "#8C1D18",
+  sort_order: 0,
+  active: true,
+};
+
+const LOMBA_HERO_SLIDE: HeroBanner = {
+  id: 100,
+  title: "Pasanggiri Jaipong",
+  subtitle: "Lomba",
+  description: "Coming Soon 2027 · TK sampai SMP–SMA · Kuota 25 tiap kategori",
+  category: "Road to Pasar Seni 2027",
+  btn_text: "Daftar lomba",
+  link: "/lomba",
+  image: posterCarouselLomba,
+  accent: "#B7791F",
+  sort_order: 0,
+  active: true,
 };
 
 type CafeBadge = { label: string; color: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
@@ -258,6 +288,8 @@ export default function Home() {
   const [partnersDb, setPartnersDb] = useState<{ id: number; name: string; color: string }[]>([]);
   const heroSlides: HeroSlide[] = [
     KALA_MUDA_WELCOME_SLIDE,
+    PASAR_SENI_HERO_SLIDE,
+    LOMBA_HERO_SLIDE,
     ...HOME_SERVICE_BANNERS,
   ];
   const total = heroSlides.length;
@@ -907,8 +939,8 @@ export default function Home() {
         <NempoOrganizerVideo
           src={comingSoonVideo}
           poster={comingSoonPoster}
-          label="Video coming soon Pasar Seni Garut 2026 dan Pasanggiri Jaipong se-Jawa Barat"
-          sectionLabel="Video coming soon Pasar Seni Garut"
+          label="Video coming soon Pasar Seni Garut 2027 dan Pasanggiri Jaipong se-Jawa Barat"
+          sectionLabel="Video coming soon Pasar Seni Garut 2027"
           className="home-section-organizer-video overflow-hidden rounded-[2rem] border border-border bg-background shadow-xl"
         />
         <div className="home-section-tagline mt-4">
@@ -1012,14 +1044,14 @@ export default function Home() {
           </Link>
           )}
 
-          {/* ── Coming Soon: Pasar Seni Garut 2026 ── */}
+          {/* ── Coming Soon: Pasar Seni Garut 2027 ── */}
           <Link
             href="/pasar-seni-garut-2026"
             className={`${eventFinished ? "" : "mt-3 "}flex w-full items-center gap-3 overflow-hidden rounded-3xl border border-dashed border-primary/40 bg-card p-3 shadow-sm sm:gap-4 sm:p-4`}
           >
             <img
               src="/media/pasar-seni-garut/cover-hero.webp"
-              alt="Contoh suasana Pasar Seni Garut 2026"
+              alt="Contoh suasana Pasar Seni Garut 2027"
               width={1024}
               height={1024}
               loading="lazy"
@@ -1031,10 +1063,10 @@ export default function Home() {
                 <Clock className="h-3 w-3" strokeWidth={2} /> Coming Soon
               </span>
               <h3 className="mt-1 truncate text-[15px] font-black leading-tight text-foreground sm:text-xl">
-                Pasar Seni Garut 2026
+                Pasar Seni Garut 2027
               </h3>
               <p className="truncate text-[11px] font-semibold text-muted-foreground sm:text-[13px]">
-                30 &amp; 31 Desember 2026 · Garut, Jawa Barat
+                Coming Soon 2027 · Garut, Jawa Barat
               </p>
             </div>
             <ChevronRight className="h-4 w-4 shrink-0 text-primary sm:h-5 sm:w-5" />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  biayaGelombang, cariLomba, kodePendaftaran, pesanBayarLomba, rentangGelombang, statusPendaftaran, rupiah, totalKuota, validasiFoto, validasiMusik, validasiPendaftar,
+  biayaGelombang, cariLomba, kodePendaftaran, LOMBA_COMING_SOON, LOMBA_DIBUKA, pesanBayarLomba, rentangGelombang, statusPendaftaran, rupiah, tanggalTampil, totalKuota, validasiFoto, validasiMusik, validasiPendaftar,
 } from "./lomba";
 
 const jaipong = cariLomba("pasanggiri-jaipong")!;
@@ -118,27 +118,45 @@ describe("gelombang pendaftaran", () => {
     expect(jaipong.gelombang.map(rentangGelombang)).toEqual(["22–24 November 2026", "25–30 November 2026", "1–28 Desember 2026"]);
   });
   it("belum dibuka sebelum 22 November 2026 (WIB)", () => {
-    const s = statusPendaftaran(jaipong, wib("2026-11-21T23:59:00"));
+    const s = statusPendaftaran(jaipong, wib("2026-11-21T23:59:00"), true);
     expect(s.status).toBe("belum");
     if (s.status === "belum") expect(s.berikutnya.ke).toBe(1);
   });
   it("gelombang 1 mulai 22 November pukul 00.00 WIB sampai 24 November", () => {
     for (const t of ["2026-11-22T00:00:00", "2026-11-24T23:59:00"]) {
-      const s = statusPendaftaran(jaipong, wib(t));
+      const s = statusPendaftaran(jaipong, wib(t), true);
       expect(s.status === "buka" && s.gelombang.ke === 1 && s.biaya === 120000).toBe(true);
     }
   });
   it("gelombang 2 tanggal 25–30 November", () => {
     for (const t of ["2026-11-25T00:00:00", "2026-11-30T23:59:00"]) {
-      const s = statusPendaftaran(jaipong, wib(t));
+      const s = statusPendaftaran(jaipong, wib(t), true);
       expect(s.status === "buka" && s.gelombang.ke === 2 && s.biaya === 135000).toBe(true);
     }
   });
   it("gelombang 3 tanggal 1–28 Desember, lalu tutup", () => {
     for (const t of ["2026-12-01T00:00:00", "2026-12-28T23:59:00"]) {
-      const s = statusPendaftaran(jaipong, wib(t));
+      const s = statusPendaftaran(jaipong, wib(t), true);
       expect(s.status === "buka" && s.gelombang.ke === 3 && s.biaya === 150000).toBe(true);
     }
-    expect(statusPendaftaran(jaipong, wib("2026-12-29T00:00:00")).status).toBe("tutup");
+    expect(statusPendaftaran(jaipong, wib("2026-12-29T00:00:00"), true).status).toBe("tutup");
+  });
+});
+
+// Pemilik: menu lomba dikunci dulu, tulisannya "Coming Soon 2027".
+describe("lomba dikunci", () => {
+  const wib = (iso: string) => new Date(`${iso}+07:00`);
+  it("kunci aktif dan labelnya persis 'Coming Soon 2027'", () => {
+    expect(LOMBA_DIBUKA).toBe(false);
+    expect(LOMBA_COMING_SOON).toBe("Coming Soon 2027");
+  });
+  it("status kunci di dalam maupun di luar jadwal gelombang", () => {
+    expect(statusPendaftaran(jaipong, wib("2026-11-25T00:00:00"))).toEqual({ status: "kunci" });
+    expect(statusPendaftaran(jaipong, wib("2026-12-29T00:00:00"))).toEqual({ status: "kunci" });
+    expect(statusPendaftaran(jaipong)).toEqual({ status: "kunci" });
+  });
+  it("tanggal yang ditampilkan tidak memakai tanggal lama selama kunci", () => {
+    expect(tanggalTampil(jaipong.tanggal)).toBe("Coming Soon 2027");
+    expect(tanggalTampil(jaipong.acaraPuncak)).toBe("Coming Soon 2027");
   });
 });

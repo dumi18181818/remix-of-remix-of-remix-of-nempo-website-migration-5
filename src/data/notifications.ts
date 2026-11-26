@@ -56,7 +56,7 @@ export const notificationItems: NotificationItem[] = [
     type: "event",
     title: "Daftar Pasanggiri Jaipong, yuk!",
     message:
-      "Pendaftaran lomba tari Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni dibuka Minggu, 22 November 2026. Kuota 25 peserta tiap kategori (TK, SD 1–3, SD 4–6, SMP–SMA) — daftar di gelombang awal biar lebih hemat.",
+      "Lomba tari Pasanggiri Jaipong se-Jawa Barat & Pemilihan Duta Pasar Seni — Coming Soon 2027. Kuota 25 peserta tiap kategori (TK, SD 1–3, SD 4–6, SMP–SMA); jadwal dan biaya diumumkan segera.",
     href: "/lomba",
     hoursAgo: 0.5,
   },

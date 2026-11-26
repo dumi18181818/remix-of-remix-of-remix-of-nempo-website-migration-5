@@ -16,10 +16,10 @@ describe("isi notifikasi", () => {
     expect(titles).toContain("jaipong");
   });
 
-  it("notifikasi lomba menunjuk halaman lomba dan menyebut tanggal dibuka", () => {
+  it("notifikasi lomba menunjuk halaman lomba dan menyebut coming soon", () => {
     const lomba = notificationItems.find((n) => n.href === "/lomba");
     expect(lomba?.title).toContain("Pasanggiri Jaipong");
-    expect(lomba?.message).toContain("22 November 2026");
+    expect(lomba?.message).toContain("Coming Soon 2027");
     expect(lomba?.message).toContain("25 peserta");
   });
 

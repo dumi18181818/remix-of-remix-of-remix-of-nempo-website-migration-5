@@ -1,6 +1,6 @@
 import { Trophy } from "lucide-react";
 import { Link } from "@/lib/wouter";
-import { cariLomba } from "@/data/lomba";
+import { cariLomba, LOMBA_COMING_SOON, LOMBA_DIBUKA } from "@/data/lomba";
 import { LOMBA_HOME_SLUG, lombaCtaBaris, lombaCtaSubjudul } from "@/lib/lomba-home-cta";
 
 /**
@@ -35,7 +35,7 @@ export function LombaHomeCta({ className = "" }: { className?: string }) {
         href="/lomba"
         className="install-app-banner-cta mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-black shadow-md transition-transform active:scale-[0.98]"
       >
-        Daftar sekarang
+        {LOMBA_DIBUKA ? "Daftar sekarang" : LOMBA_COMING_SOON}
       </Link>
     </section>
   );

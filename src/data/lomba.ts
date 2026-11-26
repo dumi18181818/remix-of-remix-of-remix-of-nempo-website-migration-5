@@ -43,6 +43,17 @@ export type Lomba = {
 
 export const BELUM_DIUMUMKAN = "Segera diumumkan";
 
+/**
+ * Pendaftaran lomba dikunci sampai pemilik mengumumkan jadwal 2027.
+ * Selama false: halaman /lomba hanya menampilkan "Coming Soon 2027",
+ * kartu lomba di Beranda memakai label yang sama, dan server menolak
+ * semua pendaftaran. Buka kembali dengan mengubah nilai ini jadi true.
+ */
+export const LOMBA_DIBUKA = false;
+
+/** Label yang tampil di mana-mana selama lomba dikunci. */
+export const LOMBA_COMING_SOON = "Coming Soon 2027";
+
 export const lombaList: Lomba[] = [
   {
     slug: "pasanggiri-jaipong",
@@ -91,17 +102,31 @@ export function biayaGelombang(lomba: Lomba, g: Gelombang): number {
 }
 
 export type StatusPendaftaran =
+  | { status: "kunci" }
   | { status: "belum"; berikutnya: Gelombang }
   | { status: "buka"; gelombang: Gelombang; biaya: number }
   | { status: "tutup" };
 
-/** Gelombang yang sedang berjalan menurut tanggal WIB. */
-export function statusPendaftaran(lomba: Lomba, sekarang: Date = new Date()): StatusPendaftaran {
+/**
+ * Status pendaftaran menurut tanggal WIB.
+ * Selama lomba dikunci (LOMBA_DIBUKA false) statusnya selalu "kunci",
+ * apa pun isi gelombang. Parameter `dibuka` hanya untuk pengujian jadwal.
+ */
+export function statusPendaftaran(lomba: Lomba, sekarang: Date = new Date(), dibuka: boolean = LOMBA_DIBUKA): StatusPendaftaran {
+  if (!dibuka) return { status: "kunci" };
   const hari = tanggalWib(sekarang);
   const aktif = lomba.gelombang.find((g) => hari >= g.mulai && hari <= g.selesai);
   if (aktif) return { status: "buka", gelombang: aktif, biaya: biayaGelombang(lomba, aktif) };
   const berikutnya = lomba.gelombang.find((g) => hari < g.mulai);
   return berikutnya ? { status: "belum", berikutnya } : { status: "tutup" };
+}
+
+/**
+ * Tanggal yang boleh ditampilkan ke pengunjung: selama lomba dikunci
+ * selalu label coming soon, jadi tidak ada tanggal lama yang ikut tampil.
+ */
+export function tanggalTampil(iso: string | null): string {
+  return LOMBA_DIBUKA ? (iso ?? BELUM_DIUMUMKAN) : LOMBA_COMING_SOON;
 }
 
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];

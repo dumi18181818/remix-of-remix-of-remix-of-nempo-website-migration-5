@@ -4,6 +4,7 @@ import {
   cariLomba,
   kodePendaftaran,
   labelTanggal,
+  LOMBA_COMING_SOON,
   pesanBayarLomba,
   statusPendaftaran,
   validasiFoto,
@@ -50,6 +51,9 @@ export const daftarLomba = createServerFn({ method: "POST" })
     const lomba = cariLomba(data.slug);
     if (!lomba) return { ok: false as const, galat: "Lomba tidak ditemukan." };
     const buka = statusPendaftaran(lomba);
+    if (buka.status === "kunci") {
+      return { ok: false as const, galat: `Pendaftaran belum dibuka — ${LOMBA_COMING_SOON}.` };
+    }
     if (buka.status === "belum") {
       return { ok: false as const, galat: `Pendaftaran dibuka ${labelTanggal(buka.berikutnya.mulai)}.` };
     }
