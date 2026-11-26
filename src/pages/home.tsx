@@ -25,8 +25,6 @@ import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carouse
 import { NempoCreatorTeamCard } from "@/components/nempo-creator-team-card";
 import kalaMudaHeroImage from "@/assets/94d218d05080a6554bc7214283cb8a88_1789408730013.jpg";
 import digitalGrowthBannerImage from "@/assets/nempo-team-banner.jpg";
-import posterCarouselLomba from "@/assets/lomba/poster-carousel-lomba.webp";
-import posterCarouselPasarSeni from "@/assets/lomba/poster-carousel-pasar-seni.webp";
 
 type HeroBanner = {
   id: number;
@@ -113,34 +111,6 @@ const kalaMudaSlide: KalaMudaHero = {
   label: "KOMUNITAS ANAK MUDA GARUT",
   link: "/komunitas",
   image: kalaMudaHeroImage,
-};
-
-const PASAR_SENI_HERO_SLIDE: HeroBanner = {
-  id: 101,
-  title: "Pasar Seni Garut",
-  subtitle: "Coming Soon",
-  description: "30 - 31 Desember 2026 · Garut, Jawa Barat",
-  category: "Coming Soon",
-  btn_text: "Lihat acaranya",
-  link: "/pasar-seni-garut-2026",
-  image: posterCarouselPasarSeni,
-  accent: "#8C1D18",
-  sort_order: 0,
-  active: true,
-};
-
-const LOMBA_HERO_SLIDE: HeroBanner = {
-  id: 100,
-  title: "Pasanggiri Jaipong",
-  subtitle: "Lomba",
-  description: "30 Desember 2026 · TK sampai SMP–SMA · Kuota 25 tiap kategori",
-  category: "Road to Pasar Seni 2027 · Pasar Seni Garut 2026",
-  btn_text: "Daftar lomba",
-  link: "/lomba",
-  image: posterCarouselLomba,
-  accent: "#B7791F",
-  sort_order: 0,
-  active: true,
 };
 
 type CafeBadge = { label: string; color: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
@@ -288,8 +258,6 @@ export default function Home() {
   const [partnersDb, setPartnersDb] = useState<{ id: number; name: string; color: string }[]>([]);
   const heroSlides: HeroSlide[] = [
     KALA_MUDA_WELCOME_SLIDE,
-    PASAR_SENI_HERO_SLIDE,
-    LOMBA_HERO_SLIDE,
     ...HOME_SERVICE_BANNERS,
   ];
   const total = heroSlides.length;
