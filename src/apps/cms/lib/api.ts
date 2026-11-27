@@ -68,9 +68,7 @@ export async function setNewPassword(password: string) {
 
 /** CMS module slug -> database table. Modules not listed here have no table yet. */
 export const tableFor: Record<string, TableName> = {
-  events: 'events', berita: 'berita',
-  'price-list': 'price_list', 'digital-services': 'digital_services', banners: 'banners',
-  'promo-banners': 'promo_banners', partners: 'partners', talent: 'talents',
+  events: 'events', berita: 'berita', banners: 'banners', partners: 'partners',
   partnership: 'partnership_proposals',
 };
 export const supportedSlugs = new Set([...Object.keys(tableFor), 'settings', 'backup', 'acara', 'lomba']);
@@ -114,7 +112,9 @@ function tableOrThrow(slug: string) {
 export const resourceApi = {
   list: async (slug: string) => {
     const t = tableOrThrow(slug);
-    let q = supabase.from(t as never).select('*').order('id', { ascending: false });
+    const q = t === 'banners' || t === 'partners'
+      ? supabase.from(t as never).select('*').order('sort_order', { ascending: true })
+      : supabase.from(t as never).select('*').order('id', { ascending: false });
     const { data, error } = await q; fail(error); return data ?? [];
   },
   create: async (slug: string, payload: unknown) => {

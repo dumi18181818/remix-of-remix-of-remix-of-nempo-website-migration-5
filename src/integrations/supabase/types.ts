@@ -37,6 +37,7 @@ export type Database = {
           accent: string | null
           active: boolean | null
           btn_text: string | null
+          builtin_key: string | null
           category: string | null
           created_at: string | null
           description: string | null
@@ -52,6 +53,7 @@ export type Database = {
           accent?: string | null
           active?: boolean | null
           btn_text?: string | null
+          builtin_key?: string | null
           category?: string | null
           created_at?: string | null
           description?: string | null
@@ -67,6 +69,7 @@ export type Database = {
           accent?: string | null
           active?: boolean | null
           btn_text?: string | null
+          builtin_key?: string | null
           category?: string | null
           created_at?: string | null
           description?: string | null

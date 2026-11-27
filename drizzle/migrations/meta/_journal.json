@@ -78,6 +78,13 @@
       "when": 1795722004509,
       "tag": "0010_point_team_login_at_provisioned_account",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795812819626,
+      "tag": "0011_banners_builtin_key",
+      "breakpoints": true
     }
   ]
 }

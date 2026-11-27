@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { SEO } from "@/components/seo";
 import musicomedyPoster from "@/assets/musicomedy-night-poster.webp";
 import { Layout } from "@/components/layout";
@@ -11,6 +11,7 @@ import { CategoryGrid } from "@/components/icons3d";
 import { DeerMascot } from "@/components/deer-mascot";
 import { useCityFilter } from "@/contexts/city-filter-context";
 import { HOME_SERVICE_BANNERS } from "@/data/home-service-banners";
+import { applyBannerRows, type BannerRow } from "@/lib/home-banner-sync";
 import { MomenDigitalShowcase } from "@/components/momen-digital-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
@@ -141,6 +142,21 @@ const LOMBA_HERO_SLIDE: HeroBanner = {
   sort_order: 0,
   active: true,
 };
+
+/** Built-in Beranda slides; the key links each one to its row in Admin → Banner Beranda. */
+const BUILTIN_HERO_SLIDES = [
+  { key: "kala-muda-welcome", slide: KALA_MUDA_WELCOME_SLIDE },
+  { key: "pasar-seni", slide: PASAR_SENI_HERO_SLIDE },
+  { key: "lomba", slide: LOMBA_HERO_SLIDE },
+  ...HOME_SERVICE_BANNERS.map((slide) => ({ key: `layanan${slide.link.replaceAll("/", "-")}`, slide })),
+];
+
+// The public API returns camelCase keys.
+function bannerRowFromApi(r: Record<string, any>): BannerRow {
+  return { builtin_key: r.builtinKey, title: r.title, subtitle: r.subtitle, description: r.description,
+    btn_text: r.btnText, link: r.link, image: r.image, accent: r.accent, category: r.category,
+    active: r.active, sort_order: r.sortOrder };
+}
 
 type CafeBadge = { label: string; color: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
 
@@ -285,12 +301,17 @@ export default function Home() {
   const [heroCardWidth, setHeroCardWidth] = useState("56%");
   const [isMobile, setIsMobile] = useState(false);
   const [partnersDb, setPartnersDb] = useState<{ id: number; name: string; color: string }[]>([]);
-  const heroSlides: HeroSlide[] = [
-    KALA_MUDA_WELCOME_SLIDE,
-    PASAR_SENI_HERO_SLIDE,
-    LOMBA_HERO_SLIDE,
-    ...HOME_SERVICE_BANNERS,
-  ];
+  const [bannerRows, setBannerRows] = useState<BannerRow[]>([]);
+  const heroSlides: HeroSlide[] = useMemo(() => applyBannerRows<HeroSlide>(
+    BUILTIN_HERO_SLIDES as { key: string; slide: HeroSlide }[],
+    bannerRows,
+    (row) => ({
+      id: 5000 + (row.sort_order ?? 0), title: row.title ?? "", subtitle: row.subtitle ?? "",
+      description: row.description ?? "", category: row.category ?? "", btn_text: row.btn_text ?? "Lihat",
+      link: row.link ?? "", image: row.image ?? "", accent: row.accent || "#8C1D18",
+      sort_order: row.sort_order ?? 0, active: true,
+    } as HeroBanner),
+  ), [bannerRows]);
   const total = heroSlides.length;
   const [autoAdvanceKey, setAutoAdvanceKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -339,6 +360,10 @@ export default function Home() {
 
     const fetchAll = () => {
       load("/events", setEventItems);
+      fetch("/api/banners")
+        .then(r => r.ok ? r.json() : [])
+        .then((data: ApiItem[]) => { if (Array.isArray(data)) setBannerRows(data.map(bannerRowFromApi)); })
+        .catch(() => {});
 
       fetch("/api/partners")
         .then(r => r.ok ? r.json() : [])
