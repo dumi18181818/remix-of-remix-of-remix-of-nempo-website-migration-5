@@ -49,6 +49,7 @@
 - [ ] Migrasi: data tertutup proyek lama (pendaftar lomba, formulir komunitas & kerja sama, berita, pengaturan, berkas unggahan) — menunggu ekspor CSV dari proyek lama
 - [x] Video Nail Art (teteh motor) dimasukkan langsung ke situs supaya ikut terbit; diputar di Beranda GGS dan Home Service (HP)
 - [x] Sinkron setelah remix: 13 foto/video/musik pindah ke penyimpanan proyek ini, event MusiComedy Night + catatan media dikembalikan, aturan admin otomatis & kuota lomba dinyalakan lagi
+- [x] Sinkron setelah remix #3: akun nempoteam & nempoadmin dibuat ulang lewat signup, hak admin otomatis aktif, 11 banner + 7 mitra + 11 acara portofolio + event MusiComedy + arsip 13 media diisi kembali; langkah pemulihan lengkap dicatat di database/README.md + database/restore-after-remix.sql supaya remix berikutnya tinggal jalankan
 - [x] Migrasi dari nempocreative/nempo-feed-8: halaman, CMS, foto/video, database baru, folder poster & foto yearbook
 - [ ] Migrasi: data lama tambahan (poster acara yang diunggah lewat CMS, foto yearbook kiriman pengunjung) — menunggu ekspor atau konfirmasi pemilik
 - [x] Bersihkan foto/video dan halaman lama yang tidak dipakai (±121 MB dihapus)

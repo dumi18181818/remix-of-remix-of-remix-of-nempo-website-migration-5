@@ -48,3 +48,28 @@ The repository is connected from the Lovable side, not from here:
   are not readable without signing in.
 - `docs/schema-baseline/` keeps the older step-by-step version of the same schema;
   this file is the single-file, verified copy of what the database actually holds.
+
+## Restore after remix
+
+A remix copies the code and the schema but starts with an empty database and no
+accounts. To bring the site's content and logins back, in this order:
+
+1. **Accounts** — create them through the auth API (never by inserting rows into
+   `auth.users` directly; manual rows do not produce a working login):
+   - `nempoteam@nempo.id` — the domain has no mail server, so temporarily turn on
+     auto-confirm (`supabase--configure_auth` with `auto_confirm_email: true`),
+     sign up, then turn it off again. Password: the one the owner gave for
+     `nempoteam` (never stored in this repo).
+   - `nempogarut+admin@gmail.com` — sign up normally, then confirm the email with
+     `update auth.users set email_confirmed_at = now() where email = 'nempogarut+admin@gmail.com';`
+     The allowlist trigger then grants the admin role by itself. Password: the one
+     the owner gave for `nempoadmin` (never stored in this repo).
+2. **Content and rules** — run `database/restore-after-remix.sql` with the database
+   query tool. It recreates the admin auto-grant function and trigger, the
+   allowlist row, the Beranda banner slides, the brand partners, the Nempo event
+   portfolio, the MusiComedy Night ticketed event, the media archive record, and
+   the team workspace rows for `nempoteam` (looked up by email, so the fresh uid
+   is fine). Every statement is insert-if-missing, so it is safe to run twice.
+3. **Check** — `/api/banners` should answer 11 rows and `/api/partners` 7; the
+   home page should show "Pasar Seni Garut"; signing in at `/team` as `nempoteam`
+   should open the workspace and `nempoadmin` should land on `/admin`.
