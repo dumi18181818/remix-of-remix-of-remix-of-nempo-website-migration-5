@@ -1,1 +1,0 @@
-update auth.identities set provider_id = '3728f5b2-b696-488f-a199-90518c76014e', updated_at = now() where provider = 'email' and provider_id = 'nempoteam@team.nempo.local';

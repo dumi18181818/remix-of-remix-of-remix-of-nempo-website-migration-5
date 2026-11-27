@@ -1,1 +1,0 @@
-update auth.users set encrypted_password = '$2a$10$Wx8cxkAmmKQthJG/2t1Ph.Cx189uwr8KeeLA5c1ePtrlG2xIicrUO', updated_at = now() where email = 'nempoteam@team.nempo.local';
