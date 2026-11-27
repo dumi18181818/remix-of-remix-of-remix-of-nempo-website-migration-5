@@ -26,7 +26,7 @@ export function Sidebar({ onLogout }: { onLogout:()=>void }) {
     <nav className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-3 py-5">
       {navGroups.map((group,i)=><section key={group.label}>
         <div className="mb-2 px-3 text-[9px] font-bold tracking-[.2em] text-[#a99680]">{group.label}</div>
-        <div className="space-y-0.5">{group.items.map(([label,href])=>{const Icon=iconFor[href]||Archive;const active=path===href;return <Link key={href} href={href} onClick={()=>setOpen(false)} className={`group flex items-center gap-3 rounded-lg px-3 py-[9px] text-[12px] font-medium transition-colors ${active?'bg-[#d9bd91] text-[#3b2b1d] shadow-sm':'text-[#d7cbbc] hover:bg-white/8 hover:text-white'}`}>
+        <div className="space-y-0.5">{group.items.map(([label,href])=>{const Icon=iconFor[href]||(href.startsWith('/menu/')?Globe2:Archive);const active=path===href;return <Link key={href} href={href} onClick={()=>setOpen(false)} className={`group flex items-center gap-3 rounded-lg px-3 py-[9px] text-[12px] font-medium transition-colors ${active?'bg-[#d9bd91] text-[#3b2b1d] shadow-sm':'text-[#d7cbbc] hover:bg-white/8 hover:text-white'}`}>
           <Icon size={15} strokeWidth={active?2.4:1.8}/><span className="flex-1">{label}</span>{active&&<span className="h-1.5 w-1.5 rounded-full bg-[#775133]"/>}
         </Link>;})}</div>
       </section>)}

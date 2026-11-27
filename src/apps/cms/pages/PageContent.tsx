@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from '@/lib/wouter';
+import { siteMenus } from '@/apps/cms/lib/site-menus';
 import { supabase } from '@/integrations/supabase/client';
 import { PAGE_CONTENT_KEYS, loadPageModule, pageContentLabel } from '@/lib/page-content-registry';
 import { applyOverride, extractEditable, type Editable } from '@/lib/page-content';
@@ -26,12 +28,16 @@ function Field({ name, value, onChange, depth }: { name: string; value: Editable
   </details>;
 }
 
-export default function PageContentPage() {
-  const [key, setKey] = useState(PAGE_CONTENT_KEYS[0] ?? '');
+export default function PageContentPage({ params }: { params?: { id?: string } }) {
+  const menu = siteMenus.find(m => m.id === params?.id);
+  const keys = menu ? menu.keys.filter(k => PAGE_CONTENT_KEYS.includes(k)) : PAGE_CONTENT_KEYS;
+  const [key, setKey] = useState(keys[0] ?? '');
+  useEffect(() => { setKey(keys[0] ?? ''); }, [params?.id]);
   const [draft, setDraft] = useState<Record<string, Editable> | null>(null);
   const [status, setStatus] = useState('');
   useEffect(() => {
     let alive = true; setDraft(null); setStatus('');
+    if (!key) { setDraft({}); return; }
     (async () => {
       const mod = await loadPageModule(key);
       const base: Record<string, Editable> = {};
@@ -55,17 +61,18 @@ export default function PageContentPage() {
     setKey(''); setTimeout(()=>setKey(key));
   }
   return <div className="space-y-5">
-    <div><h1 className="text-2xl font-bold text-[#403125]">Isi Halaman Situs</h1>
-      <p className="mt-1 text-sm text-[#897c6d]">Semua teks, harga, dan pilihan di halaman layanan situs. Pilih halaman, ubah, lalu simpan. Gambar tetap dari situs.</p></div>
-    <div className="flex flex-wrap items-center gap-2">
+    <div><h1 className="text-2xl font-bold text-[#403125]">{menu ? `Menu ${menu.label}` : 'Isi Halaman Situs'}</h1>
+      <p className="mt-1 text-sm text-[#897c6d]">{menu ? <>Isi menu <a href={menu.site} target="_blank" rel="noreferrer" className="underline">{menu.site}</a> di situs. Ubah teks, harga, dan pilihan, lalu simpan. Gambar tetap dari situs.</> : 'Semua teks, harga, dan pilihan di halaman layanan situs. Pilih halaman, ubah, lalu simpan. Gambar tetap dari situs.'}</p>
+      {menu?.admin && <div className="mt-3 flex flex-wrap gap-2">{menu.admin.map(([l,h])=><Link key={h} href={h} className="rounded-full border border-[#d9bd91] bg-[#fbf3e6] px-3 py-1 text-xs font-semibold text-[#6b4a2c]">Kelola {l} →</Link>)}</div>}</div>
+    {keys.length>0 && <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Halaman" value={key} onChange={e=>setKey(e.target.value)} className="rounded-lg border border-[#e3d8c9] bg-white px-3 py-2 text-sm">
-        {PAGE_CONTENT_KEYS.map(k=><option key={k} value={k}>{pageContentLabel(k)}</option>)}
+        {keys.map(k=><option key={k} value={k}>{pageContentLabel(k)}</option>)}
       </select>
       <button onClick={save} disabled={!draft} className="rounded-lg bg-[#5b4632] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Simpan</button>
       <button onClick={reset} className="rounded-lg border border-[#e3d8c9] px-4 py-2 text-sm text-[#6b5643]">Kembalikan bawaan</button>
       {status && <span className="text-sm text-[#6f8f6c]">{status}</span>}
-    </div>
-    {!draft ? <p className="text-sm text-[#897c6d]">Memuat…</p> : Object.keys(draft).length===0 ? <p className="text-sm text-[#897c6d]">Halaman ini tidak punya teks yang bisa diubah.</p> :
+    </div>}
+    {!draft ? <p className="text-sm text-[#897c6d]">Memuat…</p> : Object.keys(draft).length===0 ? <p className="text-sm text-[#897c6d]">{menu?.admin ? 'Isi menu ini dikelola lewat tombol di atas.' : 'Halaman ini tidak punya teks yang bisa diubah.'}</p> :
       <div className="space-y-3">{Object.entries(draft).map(([k,v])=><Field key={key+k} name={k} value={v} depth={0} onChange={nv=>setDraft(d=>({...d!, [k]: nv}))}/>)}</div>}
   </div>;
 }

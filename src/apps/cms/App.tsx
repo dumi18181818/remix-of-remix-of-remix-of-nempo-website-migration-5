@@ -20,7 +20,7 @@ function Missing(){return <div className="grid min-h-[55vh] place-items-center t
 function RoutedErrorBoundary({children}:{children:ReactNode}){const [path]=useLocation();return <ErrorBoundary resetKey={path}>{children}</ErrorBoundary>}
 function Workspace({onLogout}:{onLogout:()=>void}){
   const [path]=useLocation();
-  const pageTitle=path==='/'?'Dashboard':path==='/acara'?'Acara Nempo':path==='/lomba'?'Pendaftar Lomba':path==='/isi-halaman'?'Isi Halaman':modules[path.slice(1)]?.title||'Ruang kerja';
+  const pageTitle=path==='/'?'Dashboard':path==='/acara'?'Acara Nempo':path==='/lomba'?'Pendaftar Lomba':path==='/isi-halaman'?'Isi Halaman':path.startsWith('/menu/')?'Menu Situs':modules[path.slice(1)]?.title||'Ruang kerja';
   return <div className="flex min-h-[100dvh] bg-[#f5f1e9]">
     <Sidebar onLogout={onLogout}/>
     <main className="min-w-0 flex-1">
@@ -35,6 +35,7 @@ function Workspace({onLogout}:{onLogout:()=>void}){
           <Route path="/acara" component={PortfolioEventsPage}/>
           <Route path="/lomba" component={LombaRegistrationsPage}/>
           <Route path="/isi-halaman" component={PageContentPage}/>
+          <Route path="/menu/:id" component={PageContentPage}/>
           {Object.keys(modules).map(slug=><Route key={slug} path={`/${slug}`} component={()=> <ModulePage slug={slug}/>}/>)}
           <Route component={Missing}/>
         </Switch></RoutedErrorBoundary>

@@ -30,11 +30,16 @@ const titles: Record<string,string> = {
 };
 for (const [slug,title] of Object.entries(titles)) modules[slug] = { title, description:`Kelola data ${title.toLocaleLowerCase('id-ID')} pada layanan Garut.` };
 import { supportedSlugs } from '@/apps/cms/lib/api';
+import { siteMenus } from '@/apps/cms/lib/site-menus';
 const allNavGroups = [
   {label:'NEMPO ORGANIZER',items:[['Dashboard','/'],['Acara Nempo','/acara'],['Banner Beranda','/banners'],['Banner Promo','/promo-banners'],['Mitra Kami','/partners'],['Event Bertiket','/events'],['Pesanan Tiket','/event-orders'],['Scan Tiket','/ticket-scanner'],['Berita & Artikel','/berita'],['Talent Studio','/talent'],['Karya Talent','/talent-portfolio'],['Banner Talent','/talent-banner'],['Isi Halaman Situs','/isi-halaman'],['Kerja Sama','/partnership'],['Pendaftar Lomba','/lomba']]},
   {label:'LAYANAN',items:[['Daftar Harga','/price-list'],['Layanan Digital','/digital-services']]},
   {label:'SISTEM',items:[['Notifikasi','/notifications'],['Backup Data','/backup'],['Pengaturan','/settings']]},
 ];
 
-export const navGroups = allNavGroups.map(g=>({...g,items:g.items.filter(([,href])=>href==='/'||supportedSlugs.has(href.slice(1)))})).filter(g=>g.items.length);
+export const navGroups = [
+  ...allNavGroups.slice(0,1),
+  {label:'MENU SITUS',items:siteMenus.map(m=>[m.label,`/menu/${m.id}`])},
+  ...allNavGroups.slice(1),
+].map(g=>({...g,items:g.items.filter(([,href])=>href==='/'||href.startsWith('/menu/')||supportedSlugs.has(href.slice(1)))})).filter(g=>g.items.length);
 for (const slug of Object.keys(modules)) if (!supportedSlugs.has(slug)) delete modules[slug];
