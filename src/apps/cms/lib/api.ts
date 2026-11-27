@@ -71,7 +71,7 @@ export const tableFor: Record<string, TableName> = {
   events: 'events', berita: 'berita', banners: 'banners', partners: 'partners',
   partnership: 'partnership_proposals',
 };
-export const supportedSlugs = new Set([...Object.keys(tableFor), 'settings', 'backup', 'acara', 'lomba']);
+export const supportedSlugs = new Set([...Object.keys(tableFor), 'settings', 'backup', 'acara', 'lomba', 'isi-halaman']);
 /** Kept for compatibility with older imports. */
 export const routeFor = tableFor;
 

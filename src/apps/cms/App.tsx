@@ -13,13 +13,14 @@ import Dashboard from '@/apps/cms/pages/Dashboard';
 import LoginPage from '@/apps/cms/pages/Login';
 import PortfolioEventsPage from '@/apps/cms/pages/PortfolioEvents';
 import LombaRegistrationsPage from '@/apps/cms/pages/LombaRegistrations';
+import PageContentPage from '@/apps/cms/pages/PageContent';
 
 const queryClient=new QueryClient({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:false}}});
 function Missing(){return <div className="grid min-h-[55vh] place-items-center text-center"><div><p className="font-mono text-[10px] font-bold tracking-[.2em] text-[#9a7653]">404 / TIDAK DITEMUKAN</p><h1 className="mt-3 text-2xl font-bold text-[#403125]">Halaman tidak tersedia</h1><p className="mt-2 text-sm text-[#897c6d]">Alamat ini tidak termasuk ruang kerja Nempo Organizer.</p></div></div>}
 function RoutedErrorBoundary({children}:{children:ReactNode}){const [path]=useLocation();return <ErrorBoundary resetKey={path}>{children}</ErrorBoundary>}
 function Workspace({onLogout}:{onLogout:()=>void}){
   const [path]=useLocation();
-  const pageTitle=path==='/'?'Dashboard':path==='/acara'?'Acara Nempo':path==='/lomba'?'Pendaftar Lomba':modules[path.slice(1)]?.title||'Ruang kerja';
+  const pageTitle=path==='/'?'Dashboard':path==='/acara'?'Acara Nempo':path==='/lomba'?'Pendaftar Lomba':path==='/isi-halaman'?'Isi Halaman':modules[path.slice(1)]?.title||'Ruang kerja';
   return <div className="flex min-h-[100dvh] bg-[#f5f1e9]">
     <Sidebar onLogout={onLogout}/>
     <main className="min-w-0 flex-1">
@@ -33,6 +34,7 @@ function Workspace({onLogout}:{onLogout:()=>void}){
           <Route path="/" component={Dashboard}/>
           <Route path="/acara" component={PortfolioEventsPage}/>
           <Route path="/lomba" component={LombaRegistrationsPage}/>
+          <Route path="/isi-halaman" component={PageContentPage}/>
           {Object.keys(modules).map(slug=><Route key={slug} path={`/${slug}`} component={()=> <ModulePage slug={slug}/>}/>)}
           <Route component={Missing}/>
         </Switch></RoutedErrorBoundary>

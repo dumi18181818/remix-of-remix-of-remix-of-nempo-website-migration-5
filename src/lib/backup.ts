@@ -17,6 +17,7 @@ export const BACKUP_TABLES = [
   "kuliner",
   "lomba_pendaftaran",
   "media_archive",
+  "page_content",
   "partners",
   "partnership_proposals",
   "penginapan",

@@ -31,7 +31,7 @@ const titles: Record<string,string> = {
 for (const [slug,title] of Object.entries(titles)) modules[slug] = { title, description:`Kelola data ${title.toLocaleLowerCase('id-ID')} pada layanan Garut.` };
 import { supportedSlugs } from '@/apps/cms/lib/api';
 const allNavGroups = [
-  {label:'NEMPO ORGANIZER',items:[['Dashboard','/'],['Acara Nempo','/acara'],['Banner Beranda','/banners'],['Banner Promo','/promo-banners'],['Mitra Kami','/partners'],['Event Bertiket','/events'],['Pesanan Tiket','/event-orders'],['Scan Tiket','/ticket-scanner'],['Berita & Artikel','/berita'],['Talent Studio','/talent'],['Karya Talent','/talent-portfolio'],['Banner Talent','/talent-banner'],['Kerja Sama','/partnership'],['Pendaftar Lomba','/lomba']]},
+  {label:'NEMPO ORGANIZER',items:[['Dashboard','/'],['Acara Nempo','/acara'],['Banner Beranda','/banners'],['Banner Promo','/promo-banners'],['Mitra Kami','/partners'],['Event Bertiket','/events'],['Pesanan Tiket','/event-orders'],['Scan Tiket','/ticket-scanner'],['Berita & Artikel','/berita'],['Talent Studio','/talent'],['Karya Talent','/talent-portfolio'],['Banner Talent','/talent-banner'],['Isi Halaman Situs','/isi-halaman'],['Kerja Sama','/partnership'],['Pendaftar Lomba','/lomba']]},
   {label:'LAYANAN',items:[['Daftar Harga','/price-list'],['Layanan Digital','/digital-services']]},
   {label:'SISTEM',items:[['Notifikasi','/notifications'],['Backup Data','/backup'],['Pengaturan','/settings']]},
 ];

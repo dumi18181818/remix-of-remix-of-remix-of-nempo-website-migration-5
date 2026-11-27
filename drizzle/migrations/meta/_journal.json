@@ -85,6 +85,13 @@
       "when": 1795812819626,
       "tag": "0011_banners_builtin_key",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795813184683,
+      "tag": "0012_page_content",
+      "breakpoints": true
     }
   ]
 }

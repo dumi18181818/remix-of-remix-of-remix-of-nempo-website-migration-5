@@ -106,13 +106,20 @@ function ScrollToTop() {
 
 function Router() {
   const [location] = useLocation();
+  const [contentVersion, setContentVersion] = useState(0);
+  useEffect(() => {
+    import("@/lib/page-content-registry")
+      .then((m) => m.applyPageContentFromDb())
+      .then((changed) => changed && setContentVersion((v) => v + 1))
+      .catch(() => {});
+  }, []);
   return (
     <>
     {/* sepasang rusa ikut gulir di semua halaman; dipasang ulang tiap pindah halaman */}
     <ScrollDeer key={location} />
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
-        key={location}
+        key={`${location}#${contentVersion}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
