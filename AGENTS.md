@@ -60,4 +60,4 @@ use the editor.
 - Carousel player tracks visibility, resets inactive slides and unlocks sound on gestures; why: clean autoplay resumes on every return.
 - Page changes show `LogoLoader` via `RouteTransition` in `__root.tsx`, also used as the NEMPO page loader; tested `shouldShowTransition` decides when; why: one brand moment, never stacked on the home splash.
 - Install prompts share `src/lib/install-app.ts` (manifest-only, no service worker); why: one install offer, same behavior.
-- Beranda slides are built-in; `banners.builtin_key` rows (via tested `src/lib/home-banner-sync.ts`) hide/reorder/retitle them, keyless rows with images add slides; admin lists only tables the site reads; why: owner edits live site keeping bundled media.
+- Beranda slides: admin edits via `banners.builtin_key` (`src/lib/home-banner-sync.ts`); why: keep bundled media.
