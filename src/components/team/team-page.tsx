@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LoaderCircle, LogOut, Use
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { teamLoginAddress } from '@/lib/team-login';
+import { ADMIN_ID_ALIASES } from '@/apps/cms/lib/admin-login';
 import TeamWorkspaceView from './team-workspace-view';
 import { refreshTeamSession, useTeamSession } from '@/lib/team-session';
 
@@ -21,6 +22,14 @@ export default function TeamPage() {
     setBusy(true);
     setError('');
     try {
+      const adminEmail = ADMIN_ID_ALIASES[username.trim().toLowerCase()];
+      if (adminEmail) {
+        const { error: adminError } = await supabase.auth.signInWithPassword({ email: adminEmail, password });
+        if (adminError) throw new Error('ID atau password salah. Silakan coba lagi.');
+        setPassword('');
+        window.location.assign('/admin');
+        return;
+      }
       const { error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress(username), password });
       if (authError) throw new Error('ID atau password salah. Silakan coba lagi.');
       await refreshTeamSession();
