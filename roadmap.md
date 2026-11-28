@@ -234,3 +234,4 @@
 
 - [x] Rencana, paket & harga klien terkunci di Tour and Travel (Elnusa Raker 17–19 Des)
 - [x] Opsi konsep acara + desain menarik untuk rencana klien
+- [x] Kotak Tour and Travel di menu grid, di sebelah Wedding Organizer

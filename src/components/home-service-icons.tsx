@@ -111,12 +111,15 @@ function ServiceArt({ id }: ServiceArtProps) {
     case "tour-travel":
       return (
         <>
-          <rect x="13" y="21" width="38" height="32" rx="5" fill="var(--secondary)" stroke="var(--foreground)" strokeWidth="2" />
-          <path d="M25 21v-6h14v6M21 25v23m22-23v23" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="32" cy="36" r="9" fill="var(--background)" stroke="var(--primary)" strokeWidth="2" />
-          <path d="m35 31-2 7-6 3 2-7 6-3Z" fill="var(--primary)" stroke="var(--foreground)" strokeWidth="1" />
-          <circle cx="22" cy="55" r="2" fill="var(--foreground)" />
-          <circle cx="42" cy="55" r="2" fill="var(--foreground)" />
+          <ellipse cx="32" cy="57" rx="17" ry="3" fill="#0E7C66" opacity=".2" />
+          <path d="M25 22v-5c0-1.7 1.3-3 3-3h8c1.7 0 3 1.3 3 3v5" fill="none" stroke={outline} strokeWidth="2.1" strokeLinecap="round" />
+          <rect x="13" y="22" width="38" height="29" rx="5" fill="#F2A65A" stroke={outline} strokeWidth="2.1" />
+          <path d="M23 22v29M41 22v29" stroke="#B86A2C" strokeWidth="2.2" />
+          <circle cx="20" cy="54" r="2.2" fill={outline} />
+          <circle cx="44" cy="54" r="2.2" fill={outline} />
+          <path d="M32 46s-7-6.5-7-11.5a7 7 0 0 1 14 0C39 39.5 32 46 32 46Z" fill={cream} stroke={outline} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="32" cy="34.5" r="2.6" fill="#0E7C66" />
+          <path d="m50 9 1.2 3 3 1.2-3 1.3-1.2 3-1.3-3-3-1.3 3-1.2 1.3-3Z" fill={gold} stroke={outline} strokeWidth="1" />
         </>
       );
     case "nempo-community":
