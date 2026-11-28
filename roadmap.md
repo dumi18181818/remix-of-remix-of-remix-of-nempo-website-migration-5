@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Tour and Travel: menu situs dan sidebar admin, halaman konsultasi, isi awal tersimpan di CMS; periksa di HP dan komputer
+- [x] Tour and Travel: menu situs dan sidebar admin, halaman konsultasi, isi awal tersimpan di CMS; HP/komputer, pesan WhatsApp, dan perubahan CMS → situs diperiksa dengan akun uji
 
 - [ ] Ruang tim: nama/anggota, tanggal bergabung, tugas, KPI, dokumen, diskusi, acara, penggajian, sertifikat; tersimpan dan diuji langsung
 - [x] Pemilik memilih semua pemakai akun tim boleh melihat penggajian dan data diri; tetap tanpa akses admin situs

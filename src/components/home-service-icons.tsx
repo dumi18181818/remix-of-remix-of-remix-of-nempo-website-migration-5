@@ -108,6 +108,17 @@ function ServiceArt({ id }: ServiceArtProps) {
           <path d="m49 12 1.2 3 3 1.2-3 1.3-1.2 3-1.3-3-3-1.3 3-1.2 1.3-3Z" fill={gold} stroke={outline} strokeWidth="1" />
         </>
       );
+    case "tour-travel":
+      return (
+        <>
+          <rect x="13" y="21" width="38" height="32" rx="5" fill="var(--secondary)" stroke="var(--foreground)" strokeWidth="2" />
+          <path d="M25 21v-6h14v6M21 25v23m22-23v23" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="32" cy="36" r="9" fill="var(--background)" stroke="var(--primary)" strokeWidth="2" />
+          <path d="m35 31-2 7-6 3 2-7 6-3Z" fill="var(--primary)" stroke="var(--foreground)" strokeWidth="1" />
+          <circle cx="22" cy="55" r="2" fill="var(--foreground)" />
+          <circle cx="42" cy="55" r="2" fill="var(--foreground)" />
+        </>
+      );
     case "nempo-community":
       return (
         <>

@@ -73,3 +73,5 @@ accounts. To bring the site's content and logins back, in this order:
 3. **Check** — `/api/banners` should answer 11 rows and `/api/partners` 7; the
    home page should show "Pasar Seni Garut"; signing in at `/team` as `nempoteam`
    should open the workspace and `nempoadmin` should land on `/admin`.
+
+Tour and Travel's initial CMS content can be restored with `database/tour-travel-content.sql`; it preserves an existing page's saved edits.
