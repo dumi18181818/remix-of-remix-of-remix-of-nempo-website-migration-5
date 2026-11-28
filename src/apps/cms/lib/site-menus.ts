@@ -13,6 +13,7 @@ export const siteMenus: SiteMenu[] = [
   { id: 'design-creative', label: 'Design Creative', site: '/design-creative', keys: ['design-creative'] },
   { id: 'talent-management', label: 'Talent Management', site: '/talent', keys: ['talent-management'] },
   { id: 'business-system', label: 'Business System', site: '/business-system', keys: ['business-system'] },
+  { id: 'tour-travel', label: 'Tour and Travel', site: '/tour-travel', keys: ['tour-travel'] },
   { id: 'komunitas', label: 'Nempo Community', site: '/komunitas', keys: ['community-recruitment', 'kala-muda-welcome'] },
   { id: 'produk-custom', label: 'Produk Custom', site: '/produk-custom', keys: ['produk-custom', 'tumbler-custom', 'custom-garut'] },
   { id: 'momen-digital', label: 'Momen Digital', site: '/year-book', keys: ['year-book', 'momen-digital', 'momen-event', 'momen-grup', 'momen-kelas', 'momen-komunitas', 'momen-organisasi', 'ucapan-spesial', 'ucapan-feed'] },

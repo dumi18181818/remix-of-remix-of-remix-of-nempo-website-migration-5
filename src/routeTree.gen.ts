@@ -25,6 +25,7 @@ import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
 import { Route as SosmedManagementRouteImport } from './routes/sosmed-management'
 import { Route as TalentRouteImport } from './routes/talent'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as TourTravelRouteImport } from './routes/tour-travel'
 import { Route as TumblerCustomRouteImport } from './routes/tumbler-custom'
 import { Route as WebDevelopmentRouteImport } from './routes/web-development'
 import { Route as WeddingInvitationRouteImport } from './routes/wedding-invitation'
@@ -138,6 +139,11 @@ const TalentRoute = TalentRouteImport.update({
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourTravelRoute = TourTravelRouteImport.update({
+  id: '/tour-travel',
+  path: '/tour-travel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TumblerCustomRoute = TumblerCustomRouteImport.update({
@@ -343,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRoute
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -395,6 +402,7 @@ export interface FileRoutesByTo {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRoute
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -448,6 +456,7 @@ export interface FileRoutesById {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRoute
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -502,6 +511,7 @@ export interface FileRouteTypes {
     | '/sosmed-management'
     | '/talent'
     | '/team'
+    | '/tour-travel'
     | '/tumbler-custom'
     | '/web-development'
     | '/wedding-invitation'
@@ -554,6 +564,7 @@ export interface FileRouteTypes {
     | '/sosmed-management'
     | '/talent'
     | '/team'
+    | '/tour-travel'
     | '/tumbler-custom'
     | '/web-development'
     | '/wedding-invitation'
@@ -606,6 +617,7 @@ export interface FileRouteTypes {
     | '/sosmed-management'
     | '/talent'
     | '/team'
+    | '/tour-travel'
     | '/tumbler-custom'
     | '/web-development'
     | '/wedding-invitation'
@@ -659,6 +671,7 @@ export interface RootRouteChildren {
   SosmedManagementRoute: typeof SosmedManagementRoute
   TalentRoute: typeof TalentRoute
   TeamRoute: typeof TeamRoute
+  TourTravelRoute: typeof TourTravelRoute
   TumblerCustomRoute: typeof TumblerCustomRoute
   WebDevelopmentRoute: typeof WebDevelopmentRoute
   WeddingInvitationRoute: typeof WeddingInvitationRouteWithChildren
@@ -792,6 +805,13 @@ declare module '@tanstack/react-router' {
       path: '/team'
       fullPath: '/team'
       preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour-travel': {
+      id: '/tour-travel'
+      path: '/tour-travel'
+      fullPath: '/tour-travel'
+      preLoaderRoute: typeof TourTravelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tumbler-custom': {
@@ -1118,6 +1138,7 @@ const rootRouteChildren: RootRouteChildren = {
   SosmedManagementRoute: SosmedManagementRoute,
   TalentRoute: TalentRoute,
   TeamRoute: TeamRoute,
+  TourTravelRoute: TourTravelRoute,
   TumblerCustomRoute: TumblerCustomRoute,
   WebDevelopmentRoute: WebDevelopmentRoute,
   WeddingInvitationRoute: WeddingInvitationRouteWithChildren,

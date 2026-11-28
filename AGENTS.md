@@ -62,3 +62,4 @@ use the editor.
 - Install prompts share `src/lib/install-app.ts` (manifest-only, no service worker); why: one install offer, same behavior.
 - Beranda slides: admin edits via `banners.builtin_key` (`src/lib/home-banner-sync.ts`); why: keep bundled media.
 - `src/data/*.ts` page text is admin-editable via `page_content` (`/admin/isi-halaman`); overrides only replace same-type leaves (`src/lib/page-content.ts`); why: one admin, no per-page rewrites.
+- Tour and Travel is a consultation service page with a browser-safe editable content module, a NempoShell leaf route, and a CMS site-menu entry; it does not restore the retired tourism portal or implement booking/checkout; why: travel inquiries use the existing official contact without inventing confirmed packages.
