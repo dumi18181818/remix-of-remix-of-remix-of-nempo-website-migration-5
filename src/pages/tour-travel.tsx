@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, Check, Compass, MapPinned, MessageCircle, Route,
 import landscape from "@/assets/tour-travel-landscape.webp.asset.json";
 import friends from "@/assets/tour-friends.webp.asset.json";
 import coast from "@/assets/tour-coast.webp.asset.json";
+import { ClientPlan } from "@/components/travel/client-plan";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -111,6 +112,8 @@ export default function TourTravelPage() {
           </form>
         </div>
       </section>
+
+      <ClientPlan />
 
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-[1fr_1.3fr]">
         <div><p className="text-xs font-bold tracking-wide text-primary">TANYA JAWAB</p><h2 className="mt-3 text-3xl font-bold leading-tight">{content.faqTitle}</h2></div>

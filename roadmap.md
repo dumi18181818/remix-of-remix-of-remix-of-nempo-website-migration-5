@@ -231,3 +231,6 @@
 
 - [x] GGS: tampilkan video si teteh nail art di Beranda GGS dan halaman Home Service
 - [x] Ruang kerja tim: anggota, tugas, KPI, dokumen, diskusi, acara, penggajian, data diri, sertifikat
+
+- [x] Rencana, paket & harga klien terkunci di Tour and Travel (Elnusa Raker 17–19 Des)
+- [x] Opsi konsep acara + desain menarik untuk rencana klien
