@@ -3,7 +3,8 @@ import { ArrowDown, ArrowRight, Check, Compass, MapPinned, MessageCircle, Route,
 import landscape from "@/assets/tour-travel-landscape.webp.asset.json";
 import friends from "@/assets/tour-friends.webp.asset.json";
 import coast from "@/assets/tour-coast.webp.asset.json";
-import { ClientPlan } from "@/components/travel/client-plan";
+import { Link } from "@/lib/wouter";
+import { Lock } from "lucide-react";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -113,7 +114,12 @@ export default function TourTravelPage() {
         </div>
       </section>
 
-      <ClientPlan />
+      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="flex items-center gap-2 text-xs font-bold tracking-wide text-primary"><Lock className="size-4" />KHUSUS KLIEN</p><h2 className="mt-2 text-2xl font-bold">Rencana & harga perjalanan Anda</h2><p className="mt-1 text-sm text-muted-foreground">Sudah berkonsultasi? Buka proposal dengan kode akses dari tim Nempo.</p></div>
+          <Button asChild size="lg"><Link href="/tour-travel/klien">Masukkan kode akses<ArrowRight /></Link></Button>
+        </div>
+      </section>
 
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-[1fr_1.3fr]">
         <div><p className="text-xs font-bold tracking-wide text-primary">TANYA JAWAB</p><h2 className="mt-3 text-3xl font-bold leading-tight">{content.faqTitle}</h2></div>

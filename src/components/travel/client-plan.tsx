@@ -18,7 +18,7 @@ export function ClientPlan() {
     catch { setError("Gagal membuka. Coba lagi."); } finally { setBusy(false); }
   };
 
-  return <section id="travel-klien" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 sm:py-14">
+  return <section id="travel-klien" className="mx-auto min-h-[70vh] max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
     <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-primary">{plan ? <LockOpen className="size-4" /> : <Lock className="size-4" />}RENCANA & HARGA KLIEN</p>
     {!plan ? <div className="mt-3 max-w-xl">
       <h2 className="text-3xl font-bold leading-tight">Perencanaan dan harga khusus klien</h2>

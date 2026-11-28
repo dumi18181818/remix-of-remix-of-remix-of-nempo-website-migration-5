@@ -39,6 +39,7 @@ import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as GgsHairStudioSplatRouteImport } from './routes/ggs-hair-studio.$'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
+import { Route as TourTravelKlienRouteImport } from './routes/tour-travel.klien'
 import { Route as YearBookEventRouteImport } from './routes/year-book.event'
 import { Route as YearBookGengGrupRouteImport } from './routes/year-book.geng-grup'
 import { Route as YearBookKomunitasRouteImport } from './routes/year-book.komunitas'
@@ -211,6 +212,11 @@ const ProgramPasarSeniGarutRoute = ProgramPasarSeniGarutRouteImport.update({
   path: '/program/pasar-seni-garut',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TourTravelKlienRoute = TourTravelKlienRouteImport.update({
+  id: '/klien',
+  path: '/klien',
+  getParentRoute: () => TourTravelRoute,
+} as any)
 const YearBookEventRoute = YearBookEventRouteImport.update({
   id: '/year-book/event',
   path: '/year-book/event',
@@ -349,7 +355,7 @@ export interface FileRoutesByFullPath {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
-  '/tour-travel': typeof TourTravelRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -361,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
   '/year-book/komunitas': typeof YearBookKomunitasRoute
@@ -402,7 +409,7 @@ export interface FileRoutesByTo {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
-  '/tour-travel': typeof TourTravelRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -414,6 +421,7 @@ export interface FileRoutesByTo {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
   '/year-book/komunitas': typeof YearBookKomunitasRoute
@@ -456,7 +464,7 @@ export interface FileRoutesById {
   '/sosmed-management': typeof SosmedManagementRoute
   '/talent': typeof TalentRoute
   '/team': typeof TeamRoute
-  '/tour-travel': typeof TourTravelRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
   '/tumbler-custom': typeof TumblerCustomRoute
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
@@ -468,6 +476,7 @@ export interface FileRoutesById {
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
   '/year-book/event': typeof YearBookEventRoute
   '/year-book/geng-grup': typeof YearBookGengGrupRoute
   '/year-book/komunitas': typeof YearBookKomunitasRoute
@@ -523,6 +532,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
     | '/year-book/komunitas'
@@ -576,6 +586,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
     | '/year-book/komunitas'
@@ -629,6 +640,7 @@ export interface FileRouteTypes {
     | '/garut-beans/$'
     | '/ggs-hair-studio/$'
     | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
     | '/year-book/event'
     | '/year-book/geng-grup'
     | '/year-book/komunitas'
@@ -671,7 +683,7 @@ export interface RootRouteChildren {
   SosmedManagementRoute: typeof SosmedManagementRoute
   TalentRoute: typeof TalentRoute
   TeamRoute: typeof TeamRoute
-  TourTravelRoute: typeof TourTravelRoute
+  TourTravelRoute: typeof TourTravelRouteWithChildren
   TumblerCustomRoute: typeof TumblerCustomRoute
   WebDevelopmentRoute: typeof WebDevelopmentRoute
   WeddingInvitationRoute: typeof WeddingInvitationRouteWithChildren
@@ -905,6 +917,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramPasarSeniGarutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tour-travel/klien': {
+      id: '/tour-travel/klien'
+      path: '/klien'
+      fullPath: '/tour-travel/klien'
+      preLoaderRoute: typeof TourTravelKlienRouteImport
+      parentRoute: typeof TourTravelRoute
+    }
     '/year-book/event': {
       id: '/year-book/event'
       path: '/year-book/event'
@@ -1079,6 +1098,18 @@ const GgsHairStudioRouteWithChildren = GgsHairStudioRoute._addFileChildren(
   GgsHairStudioRouteChildren,
 )
 
+interface TourTravelRouteChildren {
+  TourTravelKlienRoute: typeof TourTravelKlienRoute
+}
+
+const TourTravelRouteChildren: TourTravelRouteChildren = {
+  TourTravelKlienRoute: TourTravelKlienRoute,
+}
+
+const TourTravelRouteWithChildren = TourTravelRoute._addFileChildren(
+  TourTravelRouteChildren,
+)
+
 interface WeddingInvitationRouteChildren {
   WeddingInvitationTemaBiruTamanRoute: typeof WeddingInvitationTemaBiruTamanRoute
   WeddingInvitationTemaBiruTamanTanpaFotoRoute: typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
@@ -1138,7 +1169,7 @@ const rootRouteChildren: RootRouteChildren = {
   SosmedManagementRoute: SosmedManagementRoute,
   TalentRoute: TalentRoute,
   TeamRoute: TeamRoute,
-  TourTravelRoute: TourTravelRoute,
+  TourTravelRoute: TourTravelRouteWithChildren,
   TumblerCustomRoute: TumblerCustomRoute,
   WebDevelopmentRoute: WebDevelopmentRoute,
   WeddingInvitationRoute: WeddingInvitationRouteWithChildren,

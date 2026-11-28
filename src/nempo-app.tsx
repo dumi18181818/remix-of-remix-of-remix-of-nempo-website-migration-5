@@ -65,6 +65,7 @@ const TalentPage = lazyWithRetry(() => import("@/pages/talent-management"));
 const MerchandisePage = lazyWithRetry(() => import("@/pages/merchandise"));
 const ProdukCustomPage = lazyWithRetry(() => import("@/pages/produk-custom"));
 const TourTravelPage = lazyWithRetry(() => import("@/pages/tour-travel"));
+const TourTravelClientPage = lazyWithRetry(() => import("@/pages/tour-travel-klien"));
 const CustomGarutPage = lazyWithRetry(() => import("@/pages/custom-garut"));
 const TumblerCustomPage = lazyWithRetry(() => import("@/pages/tumbler-custom"));
 const YearBookPage = lazyWithRetry(() => import("@/pages/year-book"));
@@ -193,6 +194,7 @@ function Router() {
       <Route path="/merchandise" component={MerchandisePage} />
       <Route path="/produk-custom" component={ProdukCustomPage} />
       <Route path="/tour-travel" component={TourTravelPage} />
+      <Route path="/tour-travel/klien" component={TourTravelClientPage} />
       <Route path="/custom-garut" component={CustomGarutPage} />
       <Route path="/tumbler-custom" component={TumblerCustomPage} />
       <Route path="/cari" component={CariPage} />
