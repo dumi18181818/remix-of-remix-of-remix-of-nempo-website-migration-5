@@ -8,6 +8,7 @@
 @import "./styles/ucapan-spesial.css";
 @import "./styles/pasar-seni-garut.css";
 @import "./styles/lomba.css";
+@import "./styles/tour-travel.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
